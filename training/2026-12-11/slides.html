@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>경남형 AI·디지털 기반 정보교육 수업모형 개발 연수</title><style>
+:root{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;color:#092354;background:#f9fcff}*{box-sizing:border-box}html,body{margin:0;height:100%}body{overflow:hidden}.slide{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:6vh 5vw;background:radial-gradient(circle at 65% 42%,#fff 0%,#fff 35%,#f3f9ff 100%)}
+@media (max-width: 900px) { .slide { padding: 5vw; } }
+@media print { .slide { height: 100vh; } }
+
+.slide.cover {
+  min-height: 100svh;
+  padding: 0 4vw max(72px, 9svh);
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  align-content: center;
+  row-gap: clamp(10px, 1.6svh, 18px);
+  color: #101a46;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 0 0, #bed9f9, transparent 24%),
+    radial-gradient(ellipse at 100% 0, #bed9f9, transparent 23%),
+    linear-gradient(150deg, #f5f8fd, #f8fafd 49%, #edf4ff);
+}
+
+.cover .wave {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  bottom: -28svh;
+  width: 125%;
+  height: 39svh;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  background: linear-gradient(105deg, #9ec8fd, #75aaf4);
+}
+
+.cover .training-name {
+  justify-self: center;
+  margin: 0;
+  padding: .45em 1.15em;
+  border-radius: 100px;
+  background: linear-gradient(110deg, #e2edfb, #cfddf7);
+  color: #385f91;
+  font-size: clamp(12px, 1.25vw, 22px);
+  font-weight: 750;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.cover .training-name span { color: #2563eb; }
+
+.cover .cover-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4vw;
+  width: 100%;
+}
+
+.cover .cover-copy { display: grid; justify-items: center; }
+
+.cover .details {
+  margin: 0;
+  border-radius: 100px;
+  background: linear-gradient(110deg, #e2edfb, #cfddf7);
+}
+
+.cover .subject {
+  margin: 0 0 .65em;
+  font-size: clamp(13px, min(1.9vw, 4svh), 32px);
+  font-weight: 800;
+}
+
+.cover .subject strong { color: #2563eb; font-weight: 900; }
+
+.cover h1 {
+  margin: .16em 0 .3em;
+  font: 400 clamp(27px, min(6.45vw, 11.7svh), 124px) / 1.06 Jua, sans-serif;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+
+.cover .title-second { font-size: 1.16em; font-weight: inherit; }
+
+.cover h1 span {
+  position: relative;
+  color: #1647b0;
+}
+
+.cover h1 span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.105em;
+  height: .18em;
+  border-top: .08em solid #ffca4a;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+
+.cover .details {
+  display: flex;
+  align-items: center;
+  gap: .72em;
+  padding: .45em .95em;
+  font-size: clamp(13px, min(1.7vw, 4svh), 29px);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.cover .date { display: inline-flex; align-items: center; gap: .45em; }
+.cover .date svg { width: 1.1em; height: 1.1em; flex: none; }
+.cover .divider { width: 1px; height: 1em; background: #a6bde0; }
+
+.cover .cover-art {
+  width: 100%;
+  height: min(23vw, 36svh);
+  object-fit: contain;
+}
+
+.cover .speaker {
+  justify-self: center;
+  margin: 0;
+  padding: .4em .9em;
+  border: 1px solid #c6daf5;
+  border-radius: 100px;
+  background: #e2edfb;
+  font-size: clamp(13px, 1.35vw, 24px);
+  font-weight: 700;
+}
+
+@media print { .slide.cover[hidden] { display: grid; } }
+
+@media (max-width: 800px) and (orientation: portrait) {
+  .cover .cover-body {
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 1.6svh 4vw;
+  }
+
+  .cover .cover-copy { grid-area: 1 / 1 / 2 / 3; }
+  .cover h1 { font-size: clamp(26px, 9.25vw, 75px); }
+  .cover .cover-art { height: min(33vw, 23svh); }
+}
+
+/* Slide 12: original 1672 × 941 artwork layout; only component artwork is cropped. */
+.lesson.diagram-slide.training-reference.ref-music{height:100dvh;min-height:0;display:grid;place-items:center;overflow:hidden;padding:0 12px max(5vh,42px);gap:0;background:#fff}
+.lesson.diagram-slide.training-reference.ref-music[hidden]{display:none}
+.ref-music > .training-heading{position:absolute;top:var(--training-title-top);inset-inline:var(--training-heading-inset,clamp(10px,4vw,64px));margin-inline:0;z-index:1}
+.ref-music .music-draft-layout{position:relative;width:min(calc(100vw - 24px),calc((100dvh - max(5vh,42px)) * 1672 / 941));aspect-ratio:1672 / 941;container-type:inline-size;color:#0a1332;text-align:center}
+@media(max-height:615px){
+  .lesson.diagram-slide.training-reference.ref-music{padding-top:26px}
+  .ref-music .music-draft-layout{width:min(calc(100vw - 24px),calc((100dvh - max(5vh,42px) - 26px) * 1672 / 941))}
+}
+.ref-music .music-at{position:absolute;left:calc(var(--x)*100%/1672);top:calc(var(--y)*100%/941);width:calc(var(--w)*100%/1672);height:calc(var(--h)*100%/941);box-sizing:border-box;margin:0}
+.ref-music :is(.music-intro-copy,.music-panel-title,.music-caption,.music-work-label,.music-work-title,.music-summary-copy,.music-reuse-note,.music-note-dots){display:flex;align-items:center;justify-content:center;font-size:calc(var(--text-size)*100cqw/1672);font-weight:900;line-height:1.16}
+.ref-music .music-at p{margin:0}
+.ref-music .music-at mark{background:#ffeb22;border-radius:.42em;padding:0 .11em;font-weight:900}
+.ref-music .music-intro-band{background:#e6f0fd;border-radius:99px}
+.ref-music .music-intro-copy{--text-size:41;justify-content:flex-start;white-space:nowrap;letter-spacing:-.025em}
+.ref-music .music-intro-copy strong{color:#1538d4;font-weight:900}
+.ref-music .music-intro-icon,.ref-music .music-score-art,.ref-music .music-summary-icon,.ref-music .music-draft-blocks image{mix-blend-mode:darken}
+.ref-music .music-panel-bg{border:calc(3*100cqw/1672) solid var(--panel-border);border-radius:calc(43*100cqw/1672);background:linear-gradient(135deg,var(--panel-wash),#fff 89%)}
+.ref-music .music-panel-blue{--panel-border:#68b9f5;--panel-wash:#eaf6ff}
+.ref-music .music-panel-green{--panel-border:#76da8a;--panel-wash:#f3fff1}
+.ref-music .music-panel-title{--text-size:43;color:white;border-radius:99px;white-space:nowrap;letter-spacing:-.02em}
+.ref-music .music-panel-title-blue{background:#0860cc}
+.ref-music .music-panel-title-green{background:#087a2a}
+.ref-music .music-note-values{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(8*100cqw/1672);font-size:calc(29*100cqw/1672);font-weight:900;line-height:1}
+.ref-music .music-note-values>div{display:grid;grid-template-columns:136fr 144fr}
+.ref-music .music-note-values span{display:grid;place-items:center;white-space:nowrap;border:calc(3.4*100cqw/1672) solid #1289d0;border-radius:calc(18*100cqw/1672);background:#d7f4ff}
+.ref-music .music-note-values span:first-child{background:#ffe471;border-color:#9e7107}
+.ref-music .music-note-values>div:nth-child(2) span:first-child{background:#f9d7f6;border-color:#a5219c}
+.ref-music .music-note-values>div:last-child span:first-child{background:#bceefe;border-color:#148ed1}
+.ref-music .music-note-dots{--text-size:42}
+.ref-music .music-link-arrow{mix-blend-mode:darken}
+.ref-music .music-block-text{display:grid;place-items:center;width:100%;height:100%;white-space:nowrap;font:900 27px/1 Pretendard,"Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;color:#05141c}
+.ref-music .music-block-light{color:#fff}
+.ref-music .music-block-purple{color:#210844}
+.ref-music .music-block-note-value{justify-items:start}
+.ref-music .music-reuse-note{--text-size:29;border:calc(3*100cqw/1672) solid #efd15e;border-radius:50%;background:#fff3bf;color:#2b2007;line-height:1.21}
+.ref-music .music-caption{--text-size:33;letter-spacing:-.02em;border-radius:99px;line-height:1.24}
+.ref-music .music-caption-blue{background:#d8edfb}
+.ref-music .music-caption-green{background:#dcf7db}
+.ref-music .music-work-band{background:#f4eefb;border-radius:99px;border:calc(2*100cqw/1672) solid #efe6f8}
+.ref-music .music-work-label{--text-size:45;color:white;background:linear-gradient(105deg,#6a1eb0,#873ac8);border-radius:99px}
+.ref-music :is(.music-work-divider,.music-summary-divider){border-radius:99px;background:#7536ca}
+.ref-music .music-work-title{--text-size:39;background:#e9def9;border-radius:99px;gap:.5em}
+.ref-music .music-work-title svg,.ref-music .music-demo a svg{width:1.55em;height:1.55em;flex:none;mix-blend-mode:darken}
+.ref-music .music-demo.demo-links{height:calc(var(--h)*100%/941);width:calc(var(--w)*100%/1672);font-size:calc(39*100cqw/1672)}
+.ref-music .music-demo a{display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;padding:0;border:calc(3*100cqw/1672) solid #1687df;border-radius:99px;color:#101a3b;background:white;font-weight:900}
+.ref-music .music-demo a .music-external-arrow{width:.82em;height:.82em;color:#125ac7}
+.ref-music .music-summary-band{background:#eee2fa;border-radius:99px}
+.ref-music .music-summary-copy{--text-size:40;justify-content:flex-start;text-align:left;letter-spacing:-.02em}
+</style><style>.slide[hidden]{display:none}.lesson{--training-body-inset:7vw;justify-content:flex-start;text-align:left;align-items:stretch;padding:var(--training-title-top) var(--training-body-inset) 10vh;gap:1.5vh;background:linear-gradient(135deg,#fff 45%,#eaf4ff)}
+.lesson.agenda-slide { height: 100vh; overflow: auto; padding-bottom: max(6vh, 54px); }
+.agenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(6px, 1vw, 18px);
+  flex: 1;
+  margin-top: clamp(20px, 5vh, 48px);
+}
+.agenda article {
+  --agenda-heading: #105cc9;
+  --agenda-border: #72abef;
+  --agenda-card: #deefff;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 clamp(8px, 1.15vw, 20px) clamp(8px, 1.15vw, 20px);
+  border: 2px solid var(--agenda-border);
+  border-radius: clamp(14px, 2.3vw, 36px);
+  background: #ffffffc4;
+}
+.agenda article:last-child {
+  --agenda-heading: #16803e;
+  --agenda-border: #78c989;
+  --agenda-card: #e3f7e8;
+}
+.agenda h3 {
+  margin: -.58em .25em .34em;
+  padding: .28em .55em;
+  border-radius: 1.5em;
+  background: var(--agenda-heading);
+  color: white;
+  font: 400 clamp(19px, min(3.1vw, 6.3vh), 51px)/1.15 Jua, sans-serif;
+  text-align: center;
+  word-break: keep-all;
+}
+.agenda h3 strong { color: #ffe64c; font-weight: inherit; }
+.agenda ol {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  gap: clamp(6px, 1vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda-step;
+}
+.agenda li {
+  position: relative;
+  counter-increment: agenda-step;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-width: 0;
+  gap: .25em;
+  padding: .4em .25em;
+  border-radius: clamp(9px, 1.8vw, 29px);
+  background: var(--agenda-card);
+  color: #102b61;
+  font-size: clamp(16px, min(2.55vw, 5.1vh), 42px);
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: center;
+  word-break: keep-all;
+}
+.agenda li :is(img, svg) {
+  width: clamp(34px, 10vw, 172px);
+  max-width: 100%;
+  height: clamp(24px, 13.5vh, 135px);
+  object-fit: contain;
+}
+.agenda li::before {
+  content: counter(agenda-step) / "";
+  position: absolute;
+  top: .4em;
+  left: .4em;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--agenda-heading);
+  color: white;
+  font-size: .72em;
+  font-weight: 800;
+  line-height: 1;
+}
+.agenda-arrow {
+  align-self: center;
+  width: clamp(24px, 4.3vw, 76px);
+  aspect-ratio: 1.18;
+  background: var(--training-connector-color);
+  mask: var(--training-arrow-mask) center/contain no-repeat;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .agenda { grid-template-columns: 1fr; flex: none; }
+  .agenda-arrow { justify-self: center; margin-block: 2px 18px; transform: rotate(90deg); }
+  .agenda li :is(img, svg) { height: clamp(32px, 6.6vh, 58px); }
+}
+
+.lesson:is(.direction,.diagram-slide) {
+  --training-body-inset: clamp(12px, 4.15vw, 72px);
+  height: 100vh;
+  overflow: auto;
+  padding: var(--training-title-top) var(--training-body-inset) max(6vh, 54px);
+  gap: 1.15vh;
+}
+.result {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1vh;
+  padding: 1.25vh 1.5vw;
+  background: #eef5ff;
+  border-radius: clamp(9px, 1.1vw, 17px);
+}
+
+.lesson.diagram-slide.training-flow-slide {--flow-unit:min(1vw,1.78vh);font-size:calc(1.85 * var(--flow-unit));--training-body-inset:calc(3.3 * var(--flow-unit));overflow:hidden;min-height:0;height:100vh;background:#fff;}
+.training-flow-slide .training-heading {flex:none}
+.training-book-icon {width:1.1em;height:1.1em;object-fit:contain;vertical-align:middle;margin-right:.25em}
+.training-flow-layout,.training-flow-compare {width:100%;height:auto;min-height:0;flex:1 1 0;align-self:center;display:grid;gap:.65em;align-items:stretch;margin:0 auto}
+.training-flow-layout {grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.training-flow-stack,.training-flow-compare {display:grid;grid-template-rows:1.8em repeat(5,minmax(0,1fr));gap:.65em;position:relative}
+.training-flow-stack {grid-template-columns:minmax(0,1fr);min-height:0;min-width:0}
+.training-flow-stack>h3 {grid-column:1;grid-row:1}
+.training-flow-stack>.training-flow-row {grid-column:1}
+.training-flow-layout.book-only {grid-template-columns:minmax(0,1fr);width:94%}
+.book-only .training-flow-stack {grid-template-rows:repeat(3,minmax(0,1fr));gap:.95em}
+.book-only .training-flow-row {grid-row:auto;grid-template-columns:minmax(0,1.2fr) minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.65em;padding:.45em .85em}
+.book-only .training-flow-row:not(.tone-4)::after {left:16%;width:1.8em;height:.95em}
+.book-only .training-flow-row strong {font-size:1.5em}
+.book-only .training-flow-row span {font-size:1.55em;line-height:1.3;border-left:2px solid color-mix(in srgb,var(--tone),transparent 70%);padding-left:.7em}
+.book-only .training-flow-art {align-self:stretch;height:auto;contain:size}
+.training-flow-slide h3 {margin:0;padding:.22em .55em;border-radius:.6em;background:linear-gradient(150deg,#0878c9,#123c82);color:white;text-align:center;font-size:1.2em;line-height:1.1}
+.training-flow-row,.training-book-row {--tone:#0873a5;--wash:#e0f0fc;background:var(--wash);border-radius:.8em;min-height:0;position:relative}
+.training-flow-slide .tone-2 {--tone:#398519;--wash:#edf7e3}
+.training-flow-slide .tone-3 {--tone:#e56b08;--wash:#fff1da}
+.training-flow-slide .tone-4 {--tone:#6930b1;--wash:#eee5ff}
+.training-flow-row {grid-row:var(--row);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.45fr) minmax(0,1.15fr);align-items:center;gap:.55em;padding:.25em .6em}
+.training-flow-row strong,.training-book-row strong {background:linear-gradient(160deg,var(--tone),color-mix(in srgb,var(--tone),#132d60 18%));color:white;border-radius:2em;padding:.24em .45em;display:flex;align-items:center;justify-content:flex-start;gap:.3em;text-align:left;font-weight:850;white-space:normal;word-break:keep-all;line-height:1.15}
+.training-flow-row b,.training-book-row b {flex:0 0 1.35em;display:inline-grid;place-items:center;background:white;color:var(--tone);border-radius:50%;width:1.35em;height:1.35em}
+.training-flow-row span {font-weight:750;word-break:keep-all;line-height:1.25;color:#17233b}
+.training-flow-art {display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;height:100%;gap:.25em}
+.training-flow-art :is(img,svg) {display:block;min-width:0;min-height:0;width:100%;height:100%;max-height:100%;object-fit:contain;flex:1 1 0}
+.training-flow-slide {--training-down-arrow-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' preserveAspectRatio='none'%3E%3Cpath d='M16 5v21M5 15l11 11 11-11' fill='none' stroke='black' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.training-flow-row:not(.tone-4)::after {content:"";position:absolute;top:100%;left:50%;translate:-50% 0;width:1.3em;height:.65em;background:#315b88;mask:var(--training-down-arrow-mask) center/100% 100% no-repeat;z-index:3}
+.training-flow-compare {grid-template-columns:minmax(0,1.15fr) 3.5em minmax(0,3.25fr);isolation:isolate;padding:.2em .35em;grid-template-rows:2.15em repeat(5,minmax(0,1fr));column-gap:.4em;row-gap:.55em;min-width:0}
+.training-flow-compare::before,.training-flow-compare::after {content:"";grid-row:1/7;border:2px solid #cbd9eb;border-radius:.8em;pointer-events:none;z-index:-1;margin:-.2em}
+.training-flow-compare::before {grid-column:1;background:#f5f8fc}
+.training-flow-compare::after {grid-column:3;background:#fff;border-color:#0868d7}
+
+.training-flow-compare .book-heading {grid-column:1;grid-row:1;background:#dce6f3;color:#173760;font-size:1.32em;line-height:1.05}
+
+.training-flow-compare .model-heading {grid-column:3;grid-row:1;font-size:1.48em;background:linear-gradient(#0879e8,#073a96);display:flex;align-items:center;justify-content:center;gap:.3em}
+.training-flow-compare .model-heading small {font-size:.8em}
+.training-flow-compare .training-flow-row {grid-column:3;grid-template-columns:minmax(0,1.65fr) minmax(0,1.85fr) minmax(0,.75fr);grid-template-rows:minmax(0,1fr);gap:.15em;min-width:0}
+.training-flow-compare .training-flow-art {contain:size}
+.training-flow-compare .training-flow-row:not(.tone-4)::after {left:19%;height:.55em;width:1.5em}
+.training-flow-compare .training-flow-row strong {font-size:1.13em;white-space:nowrap;gap:.2em;padding-inline:.3em}
+.training-flow-compare .training-flow-row span {font-size:1.04em;line-height:1.2;min-width:0;overflow-wrap:normal}
+.training-flow-compare .training-flow-row:is(.tone-2,.tone-3) {background:#fff6db}
+.training-book-row {--book-title-height:1.7em;--book-arrow-x:1.345em;grid-column:1;grid-row:var(--row);display:grid;grid-template-rows:var(--book-title-height) minmax(0,1fr);gap:0;padding:.22em;text-align:center;box-sizing:border-box}
+.training-book-row strong {font-size:1em;min-height:0;padding:0 .45em;white-space:nowrap;line-height:1.05}
+.training-book-row b {height:1.35em;line-height:1}
+.training-book-row small {font-size:.86em;font-weight:750;line-height:1.05;align-self:center;min-height:0;padding:0 .1em 0 2em;white-space:nowrap}
+.training-book-row.tone-0::after,.training-book-row.tone-1::after {content:"";position:absolute;top:calc(.34em + var(--book-title-height));left:var(--book-arrow-x);transform:translateX(-50%);width:1em;height:calc(100% - var(--book-title-height) + .31em);background:#315b88;mask:var(--training-down-arrow-mask) center bottom/1em .8em no-repeat,linear-gradient(#000,#000) center top/.28em calc(100% - .55em) no-repeat;z-index:3}
+.training-book-row.tone-1::after {mask:linear-gradient(#000,#000) center/.28em 100% no-repeat}
+.training-match {grid-column:2;grid-row:var(--row);align-self:center;height:.65em;position:relative;color:transparent;font-size:inherit;line-height:0;z-index:2}
+.training-match::before {content:"";position:absolute;left:0;right:.72em;top:50%;transform:translateY(-50%);border-top:.13em dotted #173f82}
+.training-match::after {content:"";position:absolute;right:0;top:0;width:.8em;height:100%;background:#173f82;mask:var(--training-arrow-mask) center/contain no-repeat}
+.training-book-gap {grid-column:1;grid-row:4/6;justify-self:start;margin-left:.845em;margin-top:-.24em;margin-bottom:-.65em;width:1em;background:#315b88;mask:var(--training-down-arrow-mask) center bottom/1em .8em no-repeat,linear-gradient(#000,#000) center top/.28em calc(100% - .55em) no-repeat;font-size:inherit;color:transparent;z-index:3}
+.training-middle-outline {grid-row:4/6;grid-column:1;z-index:1;border:.13em dashed #efb900;border-radius:.8em;pointer-events:none;background:#ffe24c18}
+.training-flow-compare .training-middle-outline {grid-column:3;border:.16em dashed #eac400;background:transparent;margin:-.12em}
+.training-middle-label {grid-column:2;grid-row:4/6;align-self:center;background:#ffe24c;color:#12295b;border:2px solid #e0b600;border-radius:.6em;padding:.45em .12em;font-weight:850;font-size:.95em;text-align:center;line-height:1.25;position:relative;z-index:3;margin-right:.2em;word-break:keep-all}
+.training-middle-label::after {content:"";position:absolute;left:100%;top:50%;width:.45em;height:0;border-top:.13em solid #173f82}
+
+.training-flow-note {min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:.6em;background:#eef3fc;border-radius:1em;padding:.65em;word-break:keep-all}
+.training-flow-note p,.training-flow-note ul {margin:0;line-height:1.45;font-weight:750;color:#17233b}
+.training-flow-note ul {list-style:none;padding:0;display:grid;gap:.55em}
+.training-flow-note li {padding:.45em .7em;background:#fff9;border-radius:1.4em}
+.training-flow-note li::before {content:"✓";color:#398519;margin-right:.5em;font-weight:900}
+.training-flow-note mark {background:#ffe24c;color:inherit;border-radius:.15em}
+.middle-only {grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:.65em}
+.middle-only .training-flow-stack {grid-template-columns:2.8em minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:.65em .25em}
+.middle-only .training-flow-stack>.training-flow-row {grid-column:2;grid-row:calc(var(--row) - 1);grid-template-columns:minmax(0,.65fr) minmax(0,1.65fr);grid-template-rows:minmax(0,1fr);gap:.2em;padding:.1em .15em;background:transparent}
+.middle-only .training-flow-row strong {grid-column:2;grid-row:1;white-space:nowrap;font-size:1.08em;padding:.35em .3em;gap:.2em}
+.middle-only .training-flow-art {grid-column:1;grid-row:1;contain:size}
+.middle-only .training-flow-row span {display:none}
+.middle-only .training-flow-row:not(.tone-4)::after {left:64%;height:.65em;width:1.5em}
+.middle-only .training-middle-outline {grid-column:2;grid-row:3/5;border:.16em dashed #eac400;background:#ffe24c12;margin:-.1em}
+.middle-only .training-flow-stack>.training-flow-row:is(.tone-2,.tone-3) {background:transparent}
+.middle-stage-label {grid-column:1;grid-row:3/5;align-self:center;background:#ffe24c;border:2px solid #e4b900;border-radius:.6em;padding:.4em .1em;text-align:center;font-weight:850;font-size:.92em;line-height:1.25;word-break:keep-all;position:relative}
+.middle-stage-label::after {content:"";position:absolute;left:100%;top:50%;width:.3em;border-top:2px solid #e4b900}
+.middle-stage-label small {font-size:.75em}
+.middle-only .training-flow-note {background:transparent;border-left:2px solid #d5dfed;border-radius:0;padding:0 0 0 .65em;gap:.7em;justify-content:stretch;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.55fr)}
+.middle-definition,.middle-role {min-height:0;min-width:0;border-radius:.85em;padding:.6em;display:flex;flex-direction:column;gap:.45em;justify-content:center}
+.middle-definition {background:#fff5df}
+.middle-definition h3 {align-self:flex-start;display:flex;align-items:center;gap:.35em;background:#ffe24c;color:#102b61;padding:.25em .7em;font-size:1.3em;border-radius:2em}
+.middle-definition h3 svg {width:1.65em;height:1.65em;background:white;border:2px solid #0873a5;border-radius:50%;padding:.15em}
+.middle-definition p {font-size:1.12em;line-height:1.4}
+.middle-role {background:#e3effc;justify-content:flex-start}
+.middle-role h3 {align-self:flex-start;border-radius:.45em 1.2em 1.2em .45em;padding:.35em .85em;font-size:1.3em}
+.middle-role-body {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);flex:1;min-height:0;gap:.3em;align-items:center}
+.middle-role ul {gap:.4em}
+.middle-role li {border:2px solid white;background:#f5f9ff;font-size:1.02em;line-height:1.3;padding:.35em .5em;display:flex;align-items:center}
+.middle-role li::before {display:inline-grid;place-items:center;flex:0 0 1.25em;height:1.25em;border-radius:50%;background:#429a13;color:white}
+.middle-role-art {display:flex;flex-direction:column;min-height:0;height:100%;gap:.2em;contain:size}
+.middle-role-art img {width:100%;min-height:0;flex:1 1 0;object-fit:contain}
+.training-flow-slide .key {font-size:1.08em;margin:0 auto;width:100%;text-align:center;background:#e8f1ff;border-radius:.55em;padding:.3em .5em;flex:none;line-height:1.35;word-break:keep-all}
+.compare-flow .key mark {background:#ffe24c;color:inherit;border-radius:.2em;padding:0 .12em}
+.compare-flow .key .expansion-emphasis {color:#0756b5;font-weight:900;font-size:1.12em}
+
+.model-comparison {
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(8px, 2vh, 18px);
+  flex: 1;
+  margin-top: .8vh;
+}
+.textbook-path {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 34px);
+  padding: .45em .65em;
+  border-radius: .55em;
+  background: #eaf0f7;
+  color: #304c73;
+  margin: 0;
+}
+.textbook-path dt { font-size: clamp(14px, min(2.15vw, 4.3vh), 34px); font-weight: 850; }
+.textbook-path dd { display: flex; align-items: center; justify-content: center; gap: 1.6vw; margin: 0; font-size: clamp(14px, min(2.15vw, 4.3vh), 34px); font-weight: 750; }
+.model-path { display: grid; grid-template-rows: auto minmax(min-content, 1fr); gap: 1vh; min-width: 0; }
+.model-path .sequence-heading { padding: .3em .55em; border-radius: .6em; color: #fff; background: #123c82; }
+.model-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.45vw, 42px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-step {
+  --model-accent: #167152;
+  --model-wash: #e5f6ee;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr);
+  min-width: 0;
+  border-radius: .65em;
+  background: var(--model-wash);
+  font-size: clamp(13px, min(2.34vw, 4.65vh), 38px);
+  text-align: center;
+  word-break: keep-all;
+}
+.model-step:nth-child(2) { --model-accent: #9a6409; --model-wash: #fff4d4; }
+.model-step:nth-child(3) { --model-accent: #105bb0; --model-wash: #e8f2ff; }
+.model-step:nth-child(4) { --model-accent: #5532a0; --model-wash: #f2ebff; }
+.model-step + .model-step::before { content:""; position:absolute; right:100%; top:48%; width:clamp(12px, 2.45vw, 42px); height:.75em; background:var(--training-connector-color); mask:var(--training-arrow-mask) center/contain no-repeat; }
+.model-step strong { padding: .34em .25em; background: var(--model-accent); border-radius: .65em .65em 0 0; color: white; }
+.model-step :is(img, svg) { align-self: center; justify-self: center; width: 90%; height: clamp(48px, 29vh, 238px); object-fit: contain; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .model-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-step:nth-child(3)::before { content: none; }
+  .model-step :is(img, svg) { height: 14vh; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .model-step :is(img, svg) { height: 19vh; }
+}
+
+.sequence-heading {
+  margin: 0;
+  color: #0846b3;
+  font-size: clamp(15px, min(2.35vw, 4.7vh), 40px);
+  word-break: keep-all;
+}
+.sequence {
+  --arrow-space: clamp(12px, 2.55vw, 44px);
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--arrow-space);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.diagram-card {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  gap: .9vh;
+  padding: .85vh .55vw;
+  border-radius: clamp(7px, .8vw, 12px);
+  background: #edf5ff;
+  color: #102b61;
+  font-size: clamp(13px, min(2.6vw, 5vh), 42px);
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  word-break: keep-all;
+}
+.sequence .diagram-card + .diagram-card::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: var(--arrow-space);
+  height: .75em;
+  transform: translateY(-50%);
+  background: var(--training-connector-color);
+  mask: var(--training-arrow-mask) center/contain no-repeat;
+}
+.diagram-card :is(img, .body-pictogram) { display: block; width: min(100%, 24vw, 28vh); height: clamp(26px, 18vh, 170px); object-fit: contain; }
+.diagram-card small { font-size: .8em; font-weight: 650; }
+.diagram-card strong { font-weight: 850; }
+.diagram-card .session { font-size: .75em; }
+.diagram-card.application { background: #ffedbf; color: #714900; }
+.diagram-card.combination { background: #cde3ff; color: #1647b0; }
+.diagram-card.system { background: #1647b0; color: white; }
+.key {
+  margin: 0;
+  padding: 1.1vh 1.5vw;
+  border-left: 6px solid #e9b92f;
+  border-radius: 12px;
+  background: #fff2c2;
+  font-size: clamp(13px, min(1.8vw, 4.2vh), 30px);
+  font-weight: 750;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.concept-map { display: grid; grid-template-rows: 1fr auto auto; gap: 1.3vh; flex: 1; }
+.concept-map .sequence { --arrow-space: clamp(8px, 1.5vw, 24px); }
+.concept-map .diagram-card { min-height: 15vh; padding: 1.25vh .75vw; }
+.concept-map .sequence .diagram-card::before { content: none; }
+.concept-join { display: grid; grid-template-columns: repeat(3, 1fr); color: #1647b0; text-align: center; font-size: clamp(22px, 3.7vh, 40px); }
+.concept-map .outcomes { display: flex; justify-content: center; align-items: center; gap: 1.6vw; font-size: clamp(15px, min(2.1vw, 4.6vh), 34px); text-align: center; }
+.outcomes strong { padding: .5em .75em; border-radius: 12px; background: #ffedbf; color: #102b61; }
+.outcomes strong:last-child { background: #1647b0; color: white; }
+
+.progression .key {
+  padding: .24em .55em;
+  border: 0;
+  border-radius: .4em;
+  background: linear-gradient(145deg, #293e76, #142350);
+  color: white;
+}
+.progression .key strong { color: #ffe36b; }
+.progress-line {
+  position: relative;
+  min-height: 8vh;
+  padding: .3em 0 0;
+  color: #124d97;
+  text-align: center;
+  font-size: clamp(11px, min(1.3vw, 2.7vh), 21px);
+  font-weight: 850;
+}
+.progress-line svg { position: absolute; inset: 24% 0 0; width: 100%; height: 76%; }
+.progress-line ol { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+.progress-cards {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.1vw, 19px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.progress-stage {
+  --stage: #096346;
+  --stage-rule: #66a88f;
+  --stage-soft: #eaf7ef;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--stage-rule);
+  border-radius: clamp(9px, 1vw, 16px);
+  background: var(--stage-soft);
+  color: #142c4f;
+  font-size: clamp(13px, min(1.48vw, 3.9vh), 24px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.progress-stage:nth-child(2) { --stage: #0757af; --stage-rule: #82b6ec; --stage-soft: #edf6ff; }
+.progress-stage:nth-child(3) { --stage: #55329e; --stage-rule: #aa95da; --stage-soft: #f2ecff; }
+.progress-stage:nth-child(4) { --stage: #783078; --stage-rule: #c895cf; --stage-soft: #faeef9; }
+.progress-stage h3 {
+  display: flex;
+  gap: .35em;
+  align-items: center;
+  margin: 0;
+  padding: .4em .5em;
+  background: var(--stage);
+  color: white;
+  font-size: 1.12em;
+  line-height: 1.14;
+}
+.progress-stage h3 span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  color: var(--stage);
+}
+.progress-examples {
+  display: grid;
+  align-content: center;
+  gap: .35em;
+  margin: .4em;
+  padding: .12em;
+  text-align: center;
+}
+.progress-examples.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.progress-examples figure { min-width: 0; margin: 0; font-size: .94em; font-weight: 750; }
+.progress-examples :is(img, .body-pictogram) { display: block; width: 100%; height: clamp(30px, 10vh, 94px); object-fit: contain; }
+.progress-examples figure:only-child img { height: clamp(64px, 24vh, 225px); }
+.progress-checks {
+  display: grid;
+  gap: .22em;
+  margin: 0 .55em .5em;
+  padding: 0;
+  list-style: none;
+  font-size: .91em;
+  line-height: 1.23;
+}
+.progress-checks li { display: grid; grid-template-columns: auto 1fr; gap: .35em; }
+.progress-checks li::before { content: "✓" / ""; color: var(--stage); font-weight: 900; }
+.progress-outcome { margin: 0; padding: 0 .6em .55em; color: var(--stage); font-weight: 850; }
+.progress-groups { display: grid; grid-template-columns: 3fr 1fr; gap: 1vw; color: #2b4977; text-align: center; font-size: clamp(11px, 1.35vw, 20px); font-weight: 750; }
+.progress-groups p { margin: 0; }
+.progression .key { text-align: center; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .progress-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .progress-groups { grid-template-columns: 1fr 1fr; }
+}
+
+.roadmap-grid { display: grid; grid-template-columns: minmax(0, 3.7fr) minmax(0, 1.25fr); gap: clamp(22px, 4vw, 60px); flex: 1; }
+.roadmap-lanes { display: grid; gap: 1.4vh; }
+.roadmap-lanes section { position: relative; display: grid; grid-template-rows: auto 1fr; gap: .7vh; }
+.roadmap-lanes section::after {
+  content: "↘" / "";
+  position: absolute;
+  top: 64%;
+  left: 100%;
+  width: clamp(22px, 4vw, 60px);
+  color: #1647b0;
+  font-size: clamp(19px, 3vw, 45px);
+  text-align: center;
+}
+.roadmap-lanes section + section::after { content: "↗" / ""; top: 20%; }
+.roadmap-grid .sequence { --arrow-space: clamp(10px, 1.7vw, 28px); }
+.roadmap-grid .diagram-card { font-size: clamp(12px, min(2.05vw, 4.15vh), 34px); }
+.roadmap-grid .diagram-card :is(img, .body-pictogram) { height: clamp(26px, 12.4vh, 115px); }
+.roadmap-grid .result { grid-template-rows: auto 1fr; }
+.roadmap-grid .result .sequence { grid-auto-flow: row; grid-auto-rows: 1fr; }
+.result .sequence .diagram-card + .diagram-card::before {
+  content: "";
+  rotate: 90deg;
+  right: auto;
+  top: calc(var(--arrow-space) / -2);
+  transform: translateY(-50%);
+}
+.roadmap-grid .result img { width: min(100%, 18vw, 22vh); }
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .lesson:is(.direction,.diagram-slide) { gap: 1vh; }
+  .roadmap-grid .diagram-card :is(img, .body-pictogram) { height: 27px; }
+  .roadmap-grid .sequence-heading { font-size: 16px; }
+  .roadmap-lanes { gap: .6vh; }
+  .roadmap-grid .result { padding-block: .7vh; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .roadmap-grid { grid-template-columns: 1fr; gap: 27px; }
+  .roadmap-lanes section::after { content: none; }
+  .roadmap-lanes section + section::after { content: "↓" / ""; top: calc(100% + 3px); left: calc(50% - 11px); }
+  .roadmap-grid .result .sequence { grid-auto-flow: column; }
+  .result .sequence .diagram-card + .diagram-card::before { content: ""; rotate: 0deg; right: 100%; top: 50%; }
+}
+.extension { --card-text: clamp(14px, min(2.55vw, 4.8vh), 42px); }
+.extension-body { display: flex; flex-direction: column; gap: 1.25vh; flex: 1; }
+.extension-body > :is(.training-group,.sequence,.training-finale) { flex: 1; }
+.extension-body > .training-group:has(> :is(.diagram-caption,.teaching)) { flex: none; }
+.training-group { display: grid; grid-template-rows: auto 1fr; gap: 1vh; }
+.training-group h3 small { margin-left: .45em; font-size: .7em; }
+.extension .sequence { --arrow-space: clamp(10px, 1.65vw, 26px); }
+.extension .diagram-card { font-size: var(--card-text); min-height: 11vh; }
+.extension .diagram-card small { word-break: keep-all; }
+.extension .with-screens .diagram-card > :is(img, .body-pictogram) { width: 86%; height: clamp(44px, 23vh, 215px); }
+.pdf-art { mix-blend-mode: multiply; }
+.document-steps .diagram-card {
+  --doc-accent: #146a58;
+  background: #eaf6f2;
+  align-content: center;
+  grid-auto-rows: max-content;
+}
+.document-steps .diagram-card:nth-child(even) { --doc-accent: #1559a3; background: #eaf3ff; }
+.document-steps .diagram-card.application { --doc-accent: #875100; background: #fff1cb; }
+.document-steps .diagram-card.combination { --doc-accent: #543493; background: #f0eaff; }
+.document-steps .diagram-card.system { --doc-accent: #69266a; background: #f6ebf8; color: #28335b; }
+.document-steps .diagram-card > strong {
+  grid-row: 1;
+  width: 100%;
+  color: var(--doc-accent);
+  padding: .28em .1em;
+  border-bottom: 2px solid currentColor;
+}
+.document-steps .diagram-card > :is(img, .body-pictogram) { align-self: center; max-height: var(--document-visual-cap, none); }
+.document-steps.parallel-tracks { --document-visual-cap: 13vh; }
+.document-steps .diagram-card > small:not(.session) { padding-inline: .35em; }
+.document-steps .diagram-card > small.session { color: var(--doc-accent); }
+.document-steps .teaching .diagram-card > strong { border-bottom: 0; }
+.document-steps .design-grid .diagram-card > strong { min-height: 1.7em; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .document-steps .diagram-card > strong { padding-block: .1em; }
+  .document-steps.parallel-tracks { --document-visual-cap: 9vh; }
+}
+.device-line {
+  border-radius: 12px;
+  background: #edf5ff;
+}
+.device-line .diagram-card { background: transparent; }
+.extension .equal-cards { --arrow-space: clamp(5px, 1vw, 16px); }
+.equal-cards .diagram-card + .diagram-card::before { content: none; }
+.extension .teaching .diagram-card { min-height: 0; padding-block: .55em; }
+.extension .design-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; }
+.diagram-caption { margin: 0; color: #294b78; font-size: clamp(14px, min(1.85vw, 4vh), 31px); word-break: keep-all; }
+.system-model { display: grid; grid-template-rows: auto minmax(min-content, 1fr); flex: 1; gap: 1vh; }
+.system-intro { display: flex; align-items: center; gap: 1vw; margin: 0; }
+.system-intro img { width: min(15vw, 17vh); height: clamp(34px, 10vh, 96px); object-fit: contain; }
+.system-model .model-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.system-model .model-step { grid-template-rows: auto minmax(min-content, 1fr) auto; }
+.system-model .model-step :is(img, svg) { height: clamp(32px, 18vh, 160px); }
+.system-model .model-step p { margin: .2em .45em .5em; font-size: .79em; }
+.system-model .device-images { display: flex; align-items: center; justify-content: center; gap: 3%; align-self: center; }
+.system-model .device-images img { width: 44%; }
+.review-flow { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 32px); }
+.review-phase { min-width: 0; display: grid; grid-template-rows: auto 1fr; gap: .7vh; }
+.review-phase .sequence-heading { border-radius: .5em; padding: .22em .45em; color: white; background: #155aa5; }
+.review-phase:nth-child(2) .sequence-heading { background: #6039a0; }
+.review-phase:nth-child(3) .sequence-heading { background: #8c5300; }
+.review-flow .sequence { --arrow-space: 6px; }
+.review-flow .diagram-card + .diagram-card::before { content: none; }
+.review-flow .diagram-card { font-size: clamp(13px, min(2.15vw, 4.5vh), 36px); }
+.review-flow .diagram-card img { width: 90%; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .system-model .model-steps, .review-flow { grid-template-columns: 1fr; }
+  .system-model .model-step :is(img, svg) { height: 10vh; }
+  .system-model .model-step + .model-step::before { content: none; }
+  .review-flow .sequence { min-height: 12vh; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .system-model .model-step :is(img, svg) { height: 13vh; }
+}
+.sequence.milestones { align-content: center; }
+.milestones .diagram-card { padding-block: clamp(10px, 3.8vh, 40px); }
+.milestones .session { padding: .2em .55em; border-radius: .45em; background: #ffffffb8; color: #1647b0; font-size: 1em; font-weight: 850; }
+.milestones .application .session { color: #714900; }
+
+.demo-links { display: flex; flex-wrap: wrap; gap: .45em; font-size: clamp(13px, min(1.35vw, 3.4vh), 22px); }
+.demo-links a { padding: .36em .75em; border-radius: 999px; border: 1px solid #a9cafa; background: white; color: #1647b0; font-weight: 750; text-decoration: none; }
+.demo-links a:hover { background: #eaf3ff; text-decoration: underline; }
+.demo-links a:focus-visible { outline: 2px solid #1647b0; outline-offset: 2px; }
+.training-finale { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1.5vw; text-align: center; }
+.training-finale img { width: 100%; height: min(47vh, 30vw); object-fit: contain; }
+.training-finale p { margin: 0; font: 400 clamp(18px, min(4.3vw, 7.6vh), 70px)/1.3 Jua, sans-serif; color: #1647b0; }
+.training-finale mark { padding: .04em .2em; border-radius: .2em; background: #ffedbf; color: inherit; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .extension .diagram-card :is(img, .body-pictogram) { max-height: var(--document-visual-cap, 13vh); }
+  .extension .with-screens .diagram-card > :is(img, .body-pictogram) { max-height: var(--document-visual-cap, 20vh); }
+  .progress-line { min-height: 6vh; }
+  .progress-stage { font-size: 11px; }
+  .progress-examples :is(img, .body-pictogram) { height: 7vh; }
+  .progress-examples figure:only-child img { height: 14vh; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .extension .six { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; }
+  .six .diagram-card + .diagram-card::before { content: none; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .extension .diagram-card :is(img, .body-pictogram) { height: min(9vh, 59px); }
+  .extension .with-screens .diagram-card > :is(img, .body-pictogram) { height: min(12vh, 80px); }
+  .extension .diagram-card { min-height: 0; padding: .55em .25em; }
+  .extension .diagram-card strong, .extension .diagram-card small { overflow-wrap: anywhere; }
+  .training-finale { grid-template-columns: 1fr 1fr; }
+  .training-finale p { grid-area: 1 / 1 / 2 / 3; }
+  .training-finale img { height: min(24vh, 36vw); }
+}
+
+@media(max-width:700px){.lesson{--training-body-inset:4vw;overflow:auto;height:100vh;padding:var(--training-title-top) var(--training-body-inset) 12vh}}@media print{body{overflow:visible}.slide[hidden]{display:flex}.slide{break-after:page}}
+.lesson.concerns {
+  --training-body-inset: 4.3vw;
+  position: relative;
+  height: 100vh;
+  overflow: auto;
+  padding: var(--training-title-top) var(--training-body-inset) max(5vh, 47px);
+  gap: 2.2vh;
+}
+.concern-grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+  gap: .65vh 0;
+}
+.thinking-art {
+  position: absolute;
+  inset: auto 25% -3% 25%;
+  width: 50%;
+  height: 85%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+/* Slide 3: softly rounded, teacher-facing speech balloons. */
+.bubble {
+  --bubble-fill: url(#concern-blue);
+  --bubble-line: #3d89d8;
+  --bubble-ink: #104db3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  min-height: min(27.5vh, 212px);
+  gap: clamp(8px, 1vw, 18px);
+  margin: 0;
+  padding: .45em 9%;
+  color: #102b51;
+  font-size: clamp(14px, min(2.2vw, 4.3vh), 36px);
+  font-weight: 790;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.bubble.left { padding-right: 12%; }
+.bubble.right { padding-left: 12%; }
+.bubble-shape, .concern-defs { position: absolute; }
+.bubble-shape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #193e721a);
+  pointer-events: none;
+}
+.bubble-outline {
+  fill: var(--bubble-fill);
+  stroke: var(--bubble-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bubble-icon {
+  position: relative;
+  width: clamp(44px, 7vw, 112px);
+  height: clamp(42px, 6.7vw, 108px);
+  flex: none;
+}
+.bubble > span { position: relative; min-width: 0; }
+.bubble strong { color: var(--bubble-ink); font-weight: 900; }
+.bubble-phrase { display: inline-block; max-width: 100%; }
+.bubble.left { grid-column: 1; }
+.bubble.right { grid-column: 3; }
+.bubble.r1 { grid-row: 1; }
+.bubble.r2 { grid-row: 2; }
+.bubble.r3 { grid-row: 3; }
+.bubble.left.r1 { margin-inline: 15% -7%; }
+.bubble.right.r1 { margin-inline: -7% 15%; }
+.bubble.left.r3 { margin-inline: 10% -3%; }
+.bubble.right.r3 { margin-inline: -3% 10%; }
+.bubble.right:not(.r2) {
+  --bubble-fill: url(#concern-violet);
+  --bubble-line: #8564ca;
+  --bubble-ink: #5933a1;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .concern-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(3, minmax(124px, auto));
+    flex: none;
+    gap: 10px;
+  }
+  .thinking-art { position: static; grid-area: 1 / 1 / 2 / 3; width: 100%; height: 23vh; }
+  .bubble:is(.left, .right):is(.r1, .r3) { margin-inline: 0; }
+  .bubble:is(.left,.right) {
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 124px;
+    padding: .45em 8% .85em;
+    text-align: center;
+    font-size: clamp(13px, 3.8vw, 19px);
+  }
+  .bubble-icon { width: 39px; height: 36px; }
+  .bubble.right { grid-column: 2; }
+  .bubble.r1 { grid-row: 2; }
+  .bubble.r2 { grid-row: 3; }
+  .bubble.r3 { grid-row: 4; }
+}
+
+/* Training reference designs: slides 7–10 */
+.lesson.diagram-slide.training-reference{--ref-unit:min(1vw,1.78vh);--training-body-inset:calc(2.5 * var(--ref-unit));font-size:calc(1.85 * var(--ref-unit));height:100vh;min-height:0;overflow:hidden;background:#fff;gap:.55em}
+.training-reference .training-heading{flex:none}
+.ref-intro,.training-reference .ref-key{width:100%;margin:0;flex:none;padding:.45em .7em;border-radius:1.5em;background:#e0efff;color:#101e40;text-align:center;font-size:1.15em;font-weight:800;line-height:1.25;word-break:keep-all}
+.ref-intro strong{color:#0757be}
+.training-reference .ref-key{background:#eae3fa;font-size:1.05em}
+.ref-key small{display:block;font-size:.72em;margin-top:.15em}
+.training-reference mark{background:#ffe34a;color:inherit;border-radius:.25em;padding:0 .15em}
+.ref-symbol{display:inline-block;width:.8em;height:.8em;font-size:1.5em;flex:none;background:var(--training-connector-color);mask:var(--training-arrow-mask) center/contain no-repeat;rotate:var(--connector-angle,0deg)}
+.connector-down{--connector-angle:90deg}
+.connector-down-right{--connector-angle:45deg}
+.connector-down-left{--connector-angle:135deg}
+.connector-plus{mask-image:var(--training-plus-mask)}
+.ref-expansion .ref-cards{grid-auto-flow:column;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:.45em}
+.ref-expansion .ref-card{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:.25em;padding:.35em;background:white;text-align:center}
+.ref-expansion .ref-orange .exp-pairs{position:relative;z-index:1}
+.ref-expansion .ref-art{height:100%;min-height:0;gap:.2em}
+.ref-expansion .exp-overlay{background:var(--ref-wash);border-radius:.55em;padding:.4em .25em;display:grid;gap:.2em;font-size:.9em;line-height:1.25}
+.ref-expansion .exp-overlay[hidden]{display:none}
+.ref-expansion .ref-card>.ref-art{grid-row:3}
+.ref-expansion .ref-card:has(.exp-overlay[hidden]){grid-template-rows:auto 0 minmax(0,1fr)}
+.ref-expansion .exp-overlay small{font-size:.82em;line-height:1.3}
+.ref-expansion .ref-symbol{font-size:1.5em;line-height:1;flex:none}
+.ref-expansion .ref-blue .ref-art{display:grid;grid-template-rows:repeat(2,minmax(0,1fr))}
+.ref-expansion .exp-link{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.6fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:.2em;min-height:0;padding:.35em .65em;overflow:hidden;width:88%;justify-self:center}
+.ref-expansion .exp-link>img:last-child{width:93.5%;height:93.5%;justify-self:center}
+.ref-expansion .exp-link:first-child>img:last-child{transform:rotate(-7deg)}
+.ref-expansion .exp-link:last-child>img:last-child{transform:rotate(7deg)}
+.ref-expansion .ref-orange .ref-art{display:grid;width:100%;max-width:none;justify-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.4fr) minmax(0,4.6fr);align-items:stretch;gap:0;transform:translateY(.65em)}
+.ref-expansion .exp-pairs{display:grid;grid-template-columns:20.93% 20.93%;justify-content:space-between;width:100%;max-width:none;justify-self:stretch;box-sizing:border-box;height:100%;min-height:0;gap:0;padding:0 7%}
+.ref-expansion .exp-pair{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 1em;min-height:0;justify-items:center;transform:translateY(12%)}
+.ref-expansion .exp-devices{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;min-height:0;align-items:center;gap:0;column-gap:0}
+.ref-expansion .exp-project-frame{min-width:0;min-height:0;position:relative;display:grid;place-items:center}
+.ref-expansion .ref-art img.exp-projects{min-width:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1.5);transform-origin:center}
+.ref-expansion .exp-devices .ref-symbol{font-size:.65em;margin-inline:-.18em}
+.ref-expansion .exp-pair>.ref-symbol{font-size:1em;position:absolute;top:65%;line-height:1;z-index:2}
+.ref-expansion .exp-pair:first-child .exp-devices{transform:translate(12%,25%) rotate(-20deg) scale(2);transform-origin:center}
+.ref-expansion .exp-pair:last-child .exp-devices{transform:translate(-12%,25%) rotate(20deg) scale(2);transform-origin:center}
+.ref-expansion .exp-pair:first-child>.ref-symbol{left:62%;transform:translateX(-15%)}
+.ref-expansion .exp-pair:last-child>.ref-symbol{right:62%;transform:translateX(15%)}
+.ref-expansion .ref-green .ref-art{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;width:100%;min-width:0}
+.ref-expansion .exp-code-image{position:relative;width:100%;max-width:100%;min-width:0;aspect-ratio:740/690;overflow:hidden;max-height:100%;align-self:center}
+.ref-expansion .exp-code-image img.exp-code-source{position:absolute;width:204.595%;height:143.623%;max-width:none;max-height:none;left:-71.62%;top:-36.09%;object-fit:fill}
+.ref-expansion .ref-art img:not(.exp-code-source){width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-down{font-size:1.4em;line-height:.75;color:#8755c4;font-weight:900;text-align:center}
+.ref-six .ref-card h3{display:flex;flex-direction:column;align-items:center;gap:.25em;background:none;color:#14223f;font-size:1.05em}
+.ref-six .ref-card h3 b{display:grid;place-items:center;background:var(--ref-tone);color:white;border-radius:50%;width:1.65em;height:1.65em;font-size:1.2em}
+.ref-teaching{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:.5em;align-items:stretch;width:100%;flex:none;border:2px solid #c4a0eb;border-radius:.75em;padding:.3em}
+.ref-teaching h3,.ref-teaching span{margin:0;border-radius:.65em;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:1.1em}
+.ref-teaching h3{flex-direction:column;background:#7134ae;color:white;padding:.25em}
+.ref-teaching h3 small{font-size:.65em;color:#ffe34a}
+.ref-teaching span{background:var(--ref-wash);color:var(--ref-tone)}
+
+/* Reference case slides 11–14 */
+.ref-basic-grid.demo-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-height:0;width:100%;gap:.5em;font-size:1em}
+.ref-basic-device{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:.4em;padding:.45em;border:2px solid #c9ddf5;border-radius:1em;background:#fff;text-align:center;min-width:0;min-height:0;--device-tone:#1763a5;--device-pale:#e0efff}
+.ref-basic-device:nth-child(2){--device-tone:#7653b2;--device-pale:#eee6fa}.ref-basic-device:nth-child(3){--device-tone:#16805d;--device-pale:#e2f3e9}.ref-basic-device:nth-child(4){--device-tone:#b95b13;--device-pale:#fff0d8}
+.ref-basic-device h3{margin:0;padding:.4em .1em;border-radius:.65em;background:var(--device-tone);color:white;font-size:1.25em;white-space:nowrap}
+.ref-basic-device img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-basic-check,.ref-basic-device>strong{display:grid;place-items:center;min-height:2.1em;padding:.3em .1em;border-radius:.5em;background:var(--device-pale);font-size:1.05em;line-height:1.2;word-break:keep-all}
+.ref-basic-device>strong{background:#fff2b8;font-size:1.13em;color:#14223f}
+.ref-basic-grid.demo-links a{background:#1255b0;color:white;border:0;border-radius:.6em;padding:.5em .1em;font-size:1.1em;text-align:center;white-space:nowrap}
+.ref-basic-grid.demo-links a:hover{background:#1647b0}
+.ref-case .ref-card h3{font-size:1.15em}
+.ref-case .ref-art a{display:flex;flex:1.5 1 0;min-width:0;height:100%;align-items:center}
+.ref-case .ref-art a img{width:100%;height:100%;object-fit:contain}
+.ref-case .demo-links{display:flex;justify-content:center;flex:none;width:100%;gap:.5em;font-size:.86em}
+.ref-case .demo-links a{border:2px solid #8ac9fa;text-align:center;white-space:nowrap}
+.ref-case-band{display:flex;align-items:center;gap:.6em;width:100%;flex:none;background:#eee7fb;border-radius:1em;padding:.3em .45em;font-size:.95em;font-weight:750;line-height:1.25;word-break:keep-all}
+.ref-case-band>b,.ref-boundary>b{flex:none;background:#7134ae;color:white;border-radius:.65em;padding:.4em .65em}
+.ref-case-band .demo-links{width:auto;flex:1;justify-content:flex-end}
+
+/* Presentation emphasis shared by the revised reference slides. */
+.training-reference.training-presentation :is(.presentation-label,.presentation-key,mark){font-weight:900}
+.training-reference.training-presentation .presentation-key{color:#0d2548}
+/* Slide 11 pilot: live copy over a reusable panel layout, with separate artwork. */
+.lesson.diagram-slide.ref-moon {
+  --moon-ink:#14213e;--moon-blue:#135fc5;--moon-green:#117346;--moon-purple:#7236b2;
+  --moon-radius:.76em;--moon-gap:.73em;--training-body-inset:calc(2.9 * var(--ref-unit));
+  display:flex;gap:.64em;color:var(--moon-ink);font-size:calc(1.8 * var(--ref-unit));
+}
+.lesson.diagram-slide.ref-moon[hidden]{display:none}
+.ref-moon .moon-context{display:grid;grid-template-columns:1fr 1fr;gap:.85em;align-items:center;width:100%;padding:.55em .75em;border-radius:1.45em;background:#e8f2ff;font-weight:750;line-height:1.3;word-break:keep-all}
+.ref-moon .moon-context p{display:flex;align-items:center;gap:.55em;margin:0;min-width:0}
+.ref-moon .moon-context p+p{border-left:2px solid #9ebef0;padding-left:.8em}
+.ref-moon .moon-context b,.ref-moon .moon-band-label{flex:none;padding:.35em .68em;border-radius:99px;background:var(--moon-blue);color:white;white-space:nowrap}
+.ref-moon .moon-layout{display:grid;grid-template-columns:1.02fr 1.04fr minmax(0,3.24fr);gap:var(--moon-gap);flex:1;min-height:0;width:100%;padding-top:.7em}
+.ref-moon .moon-panel{border-radius:var(--moon-radius);border:2px solid var(--ref-edge);background:var(--ref-wash);padding:.55em .48em}
+.ref-moon .moon-panel.ref-blue{--ref-tone:var(--moon-blue);--ref-edge:#9cc9f3;--ref-wash:#edf7ff}
+.ref-moon .moon-panel.ref-green{--ref-tone:var(--moon-green);--ref-edge:#9cd8b1;--ref-wash:#eff9ee}
+.ref-moon .moon-panel.ref-purple{--ref-tone:var(--moon-purple);--ref-edge:#cbb2ed;--ref-wash:#f5effc}
+.ref-moon .moon-panel h3{
+  align-self:end;justify-self:center;margin:-1.21em 0 0;padding:.27em .6em;
+  border-radius:99px;background:var(--ref-tone);color:white;font-size:1.04em;white-space:nowrap
+}
+.ref-moon .moon-problem{display:grid;grid-template-rows:auto auto minmax(0,1fr);align-items:center;gap:.5em}
+.ref-moon .moon-problem p{font-size:.99em;line-height:1.45;padding:.3em .09em 0;text-wrap:balance}
+.ref-moon .moon-dial{display:grid;grid-template-rows:minmax(0,.3fr) minmax(0,.7fr);justify-items:center;width:100%;height:100%;min-height:0;max-height:6em;align-self:center}
+.ref-moon .moon-dial svg{display:block;width:67%;height:100%;color:var(--moon-blue)}
+.ref-moon .moon-dial img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-moon .moon-scene{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.3em;min-width:0;min-height:0;margin:0}
+.ref-moon .moon-scene-art{display:block;width:100%;height:100%;min-height:0;border-radius:var(--moon-radius);overflow:hidden}
+.ref-moon .moon-scene .demo-links{font-size:.77em}
+.ref-moon .moon-scene .demo-links a{padding:.36em .88em;background:white;color:#104d9e;border-radius:99px}
+.ref-moon .moon-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--moon-gap)}
+.ref-moon .moon-process{display:grid;grid-template-rows:auto minmax(0,.40fr) minmax(0,.60fr);gap:.33em}
+.ref-moon .moon-process :is(img,svg){width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-moon .moon-code-art{mix-blend-mode:multiply}
+.ref-moon .moon-process ul{list-style:none;margin:0;padding:0;display:grid;gap:.34em;font-weight:760;line-height:1.28;font-size:.88em;text-align:left;align-self:start;word-break:keep-all}
+.ref-moon .moon-process li{display:grid;grid-template-columns:1em minmax(0,1fr);align-items:start;gap:.32em}
+.ref-moon .moon-process li::before{content:'✓' / '';display:grid;place-items:center;aspect-ratio:1;margin-top:.17em;border-radius:50%;background:var(--ref-tone);color:white;font-size:.82em}
+.ref-moon .moon-steps>.ref-card+.ref-card::before{right:calc(100% + .015em);width:.76em;height:.76em;background:var(--moon-blue)}
+.ref-moon .moon-results{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.6em;width:100%;flex:none;padding:.46em .6em;border-radius:1.25em;background:linear-gradient(90deg,#e8f2ff 58%,#fff7e3 100%);font-weight:760}
+.ref-moon .moon-phase-result{display:flex;align-items:center;gap:.5em;min-width:0;font-size:.87em}
+.ref-moon .ref-moon-phases{display:block;width:100%;height:2.45em;flex:1;min-width:0;overflow:hidden}
+.ref-moon .moon-extension{display:flex;align-items:center;gap:.55em;border-left:2px solid #a58ddd;padding-left:.57em;font-size:.86em;line-height:1.38;word-break:keep-all}
+.ref-moon .moon-extension .moon-band-label{display:flex;align-items:center;gap:.23em;background:#ffeb9d;color:#523c10}
+.ref-moon .moon-extension img{width:1.35em;height:1.35em;object-fit:contain}
+.ref-moon .moon-extension ul{margin:0;padding:0;list-style:none}
+.ref-moon .moon-extension li::before{content:'✓ ' / '';color:var(--moon-purple)}
+.ref-moon .moon-summary{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.55em;flex:none;border:0;background:#efe6fc;font-size:clamp(16px,2.45vw,43px);line-height:1.25;padding:.38em .65em;text-align:center}
+.ref-moon .moon-summary-icon{display:block;width:2.15em;height:1.62em;box-sizing:content-box;border-right:2px solid #a58ddd;padding-right:.42em;mix-blend-mode:darken}
+.ref-moon .moon-summary span{font-weight:850;white-space:nowrap}
+@media(max-width:700px) and (orientation:portrait){
+  .lesson.diagram-slide.ref-moon{--training-body-inset:1rem;font-size:clamp(14px,3.9vw,18px);overflow:auto;padding-bottom:5.5rem}
+  .ref-moon .moon-context,.ref-moon .moon-results{grid-template-columns:1fr}
+  .ref-moon .moon-context p+p,.ref-moon .moon-extension{border-left:0;padding-left:0}
+  .ref-moon .moon-layout{grid-template-columns:1fr 1fr;flex:none;row-gap:1.15em}
+  .ref-moon .moon-problem,.ref-moon .moon-scene{min-height:13em}
+  .ref-moon .moon-steps{grid-column:1/-1;gap:.45em}
+  .ref-moon .moon-process{grid-template-rows:auto 3.2em auto;gap:.4em}
+  .ref-moon .moon-panel h3{font-size:.93em}
+  .ref-moon .moon-process ul{font-size:.85em}
+  .ref-moon .moon-steps>.ref-card+.ref-card::before{display:none}
+  .ref-moon .moon-summary{font-size:1.12em}
+  .ref-moon .moon-summary span{white-space:normal;word-break:keep-all}
+}
+.ref-music-flow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-auto-columns:unset}
+.ref-music-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em;flex:1;min-height:0}
+.ref-music-parts>div{display:flex;flex-direction:column;min-height:0;gap:.2em}
+.ref-function{background:#fff0df;border:2px solid #ffc187;border-radius:.6em;padding:.2em}
+.ref-function h4{margin:0;color:#a74b00;font-size:.9em}
+.ref-task-tag{background:#e56708;color:#fff;border-radius:1em;padding:.15em .5em;font-size:.65em;white-space:nowrap}
+.ref-value-map{display:flex;align-items:center;justify-content:center;gap:.35em;width:100%;font-size:1.15em;font-weight:850}
+.ref-value-map b{background:#fff3c2;border:2px solid #eac33b;border-radius:.55em;padding:.4em .3em;white-space:nowrap}
+.ref-value-map span{color:#0875d1;font-size:1.4em}
+.ref-boundary{display:grid;grid-template-columns:1.05fr repeat(3,minmax(0,1fr));align-items:stretch;gap:.35em;width:100%;flex:none;background:#f2ebff;border:2px solid #c4a0eb;border-radius:.75em;padding:.3em}
+.ref-boundary>b{display:grid;place-items:center;font-size:1em}
+.ref-boundary>div{background:var(--ref-wash);border:1px solid var(--ref-edge);border-radius:.6em;padding:.15em;display:flex;flex-direction:column;align-items:center;gap:.08em}
+.ref-boundary h4{margin:0;color:white;background:var(--ref-tone);border-radius:1em;padding:.15em .7em;font-size:.85em}
+.ref-boundary strong{font-size:.8em;color:#14223f}
+.ref-distance{display:flex;align-items:center;justify-content:center;width:100%;height:1.65em;gap:.12em}
+.ref-distance img{width:1.8em;height:100%;object-fit:contain}
+.ref-distance span{width:calc(.55em * var(--distance) + .5em);border-bottom:2px dashed #14223f;font-weight:900;line-height:.65em;color:#14223f}
+.ref-distance i{width:.9em;height:.9em;background:#f6c36c;border:2px solid #946026;border-radius:.1em}
+
+/* Reference project and assessment slides 15–18 */
+.ref-project-tag{background:#7134ae;color:white;border-radius:1em;padding:.15em .5em;font-size:.65em;white-space:nowrap}
+.ref-system{display:grid;grid-template-columns:minmax(0,1.6fr) 1.5em minmax(0,1fr);gap:.35em;width:100%;flex:1.2;min-height:0}
+.ref-system-source{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em;min-height:0}
+.ref-system .ref-card h3{font-size:1em}
+.ref-system-io{flex:1;min-height:0}
+.ref-system-io .ref-card h3{font-size:1em}
+.ref-system-io .ref-example{font-size:.85em}
+.ref-review-grid{grid-template-columns:2fr 1fr 2fr;grid-auto-columns:unset}
+.ref-review-items{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.25em;flex:1;min-height:0;list-style:none;padding:0;margin:0}
+.ref-review-items li{display:flex;flex-direction:column;align-items:stretch;min-height:0;min-width:0;background:#ffffffb8;border-radius:.5em;padding:.25em;gap:.2em}
+.ref-review-items li>b{align-self:center;display:grid;place-items:center;background:var(--ref-tone);color:white;border-radius:50%;width:1.45em;height:1.45em}
+.ref-review-items li>strong{font-size:.86em;line-height:1.2;word-break:keep-all}
+.ref-review .demo-links{font-size:.75em}
+.ref-life .ref-card h3{font-size:1.02em}
+.ref-assess .ref-card .ref-example{font-size:1.05em}
+
+/* Reference AI and model summary slides 19–20 */
+.ref-ai-track{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:.45em;width:100%;flex:1;min-height:0}
+.ref-ai-track>h3{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;border-radius:.75em;background:#0865c8;color:white;font-size:1.35em;line-height:1.2}
+.ref-ai-track>h3 small{font-size:.62em}
+.ref-ai-track:nth-of-type(3)>h3{background:#17862c}
+.ref-ai-track .ref-card h3{font-size:.95em;min-height:2.5em;display:grid;place-items:center}
+.ref-summary-flow{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;width:100%;padding-top:1.2em}
+.ref-summary-flow .ref-card h3{font-size:1.02em;min-height:2.6em;display:grid;place-items:center}
+.ref-summary-middle{position:absolute;pointer-events:none;top:.6em;bottom:-.15em;left:20%;width:40%;border:3px dashed #eac33b;border-radius:.8em;text-align:center}
+.ref-summary-middle span{position:relative;top:-.7em;background:#ffe34a;color:#674500;border-radius:1em;padding:.15em .8em;font-weight:850;font-size:.9em}
+.ref-next-part{flex:none;margin:0;text-align:center;color:#1647b0;font-size:1.05em;font-weight:850}
+
+/* Reference workshop slides 21–25 */
+.ref-workshop .ref-card h3,.ref-sharing .ref-card h3{min-height:2.6em;display:grid;place-items:center;font-size:1.05em}
+.ref-minutes{font-size:1.65em;color:var(--ref-tone)}
+.ref-design-grid{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:unset}
+.ref-design-grid .ref-card{display:grid;grid-template-columns:1fr 1.7fr;align-items:stretch;gap:.25em}
+.ref-design-grid .ref-card h3{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3em;background:none;color:#14223f;font-size:1.1em}
+.ref-design-grid .ref-card h3 b{display:grid;place-items:center;background:var(--ref-tone);color:white;border-radius:50%;width:1.6em;height:1.6em}
+.ref-closing-body{display:grid;grid-template-columns:1fr 2.6fr 1fr;align-items:center;gap:.4em;width:100%;flex:1;min-height:0}
+.ref-closing-body>img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-closing-body>div{background:#eef5ff;border:2px solid #a9cafa;border-radius:1.2em;padding:1em .3em;text-align:center}
+.ref-closing-body p{margin:.35em 0;font-size:1.25em;line-height:1.4;font-weight:850;color:#102b61;word-break:keep-all}
+</style>
+<link rel="stylesheet" href="../../middle/phyCom/common/css/module-navigation.css">
+<link rel="stylesheet" href="./training-view.css">
+<link rel="stylesheet" href="./training-cards.css">
+<style>
+/* Presentation reading rhythm: keep Korean words together and balance short labels. */
+#training-reader[data-module="slides"] :is(.training-title>span,.bubble>span,.ref-card h3,.ref-lane>h3,.ref-basic-device h3,.ref-boundary>div>h4,.ref-review-items li>strong,.ref-value-map>b,.ref-next-part){word-break:keep-all;text-wrap:balance}
+#training-reader[data-module="slides"] :is(.ref-intro,.ref-key,.ref-example,.training-flow-note p,.training-flow-note li,.agenda li){word-break:keep-all;text-wrap:pretty}
+#training-reader[data-module="slides"] .read-unit{display:inline-block;max-width:100%;word-break:keep-all;text-wrap:balance}
+#training-reader[data-module="slides"] :is(.ref-system-io .ref-example,.ref-review-items li>strong){font-size:.95em;line-height:1.28}
+#training-reader[data-module="slides"] .ref-boundary :is(h4,strong){font-size:.94em}
+#training-reader[data-module="slides"] .ref-music .music-caption{--text-size:35}
+#training-reader[data-module="slides"] .ref-music .music-summary-copy{--text-size:42;line-height:1.20}
+#training-reader[data-module="slides"] .ref-music :is(.music-caption,.music-summary-copy,.music-reuse-note){word-break:keep-all}
+ 
+/* Semantic subtitle palette for the training deck; illustration colors are independent.
+   Systems: blue input, green processing, orange output.
+   Course: blue basics, green application, amber bridge/composition,
+   violet integrated project/refinement, teal independent follow-up. */
+#training-reader[data-module="slides"] {
+  --deck-blue:#135fc5; --deck-green:#117346; --deck-orange:#ad4e12;
+  --deck-amber:#805a08; --deck-violet:#7236b2; --deck-teal:#08716b;
+}
+/* Match the title background, card wash and edge as one color family. */
+:where(#training-reader[data-module="slides"]) .ref-blue{--ref-tone:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .ref-green{--ref-tone:var(--deck-green)}
+:where(#training-reader[data-module="slides"]) .ref-orange{--ref-tone:var(--deck-orange)}
+:where(#training-reader[data-module="slides"]) .ref-yellow{--ref-tone:var(--deck-amber)}
+:where(#training-reader[data-module="slides"]) .ref-purple{--ref-tone:var(--deck-violet)}
+:where(#training-reader[data-module="slides"]) .ref-teal{--ref-tone:var(--deck-teal);--ref-wash:#e3f5f1;--ref-edge:#86cbbf}
+:where(#training-reader[data-module="slides"]) .agenda article{--agenda-heading:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .agenda article:last-child{--agenda-heading:var(--deck-green)}
+:where(#training-reader[data-module="slides"]) :is(.training-flow-row,.training-book-row){--tone:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .training-flow-slide .tone-2{--tone:var(--deck-green);--wash:#e4f8e1}
+:where(#training-reader[data-module="slides"]) .training-flow-slide .tone-3{--tone:var(--deck-amber);--wash:#fff3c2}
+:where(#training-reader[data-module="slides"]) .training-flow-slide .tone-4{--tone:var(--deck-violet);--wash:#f0e5ff}
+:where(#training-reader[data-module="slides"]) .ref-lane>h3{background-color:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .ref-lane:nth-child(2)>h3{background-color:var(--deck-green)}
+:where(#training-reader[data-module="slides"]) .ref-ai-track>h3{background-color:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .ref-ai-track:nth-of-type(3)>h3{background-color:var(--deck-green)}
+:where(#training-reader[data-module="slides"]) .ref-task-tag{background-color:var(--deck-amber)}
+:where(#training-reader[data-module="slides"]) .ref-project-tag{background-color:var(--deck-violet)}
+:where(#training-reader[data-module="slides"]) .ref-life .ref-intro{background:#e3f5f1;color:var(--deck-teal)}
+:where(#training-reader[data-module="slides"]) .ref-basic-device{--device-tone:var(--deck-blue)}
+:where(#training-reader[data-module="slides"]) .ref-basic-device:nth-child(2){--device-tone:var(--deck-violet)}
+:where(#training-reader[data-module="slides"]) .ref-basic-device:nth-child(3){--device-tone:var(--deck-green)}
+:where(#training-reader[data-module="slides"]) .ref-basic-device:nth-child(4){--device-tone:var(--deck-orange)}
+
+/* Common subtitle weight; the original category colors still carry meaning. */
+#training-reader[data-module="slides"] {--deck-subtitle-ink:#133663;--deck-connector:#1376da}
+#training-reader[data-module="slides"] :is(.agenda h3,.training-flow-row>strong,.training-book-row>strong,.training-flow-compare .book-heading,.training-flow-compare .model-heading,.middle-definition h3,.middle-role h3) {font-weight:850}
+#training-reader[data-module="slides"] :is(.agenda-arrow,.training-book-gap),#training-reader[data-module="slides"] :is(.training-flow-row,.training-book-row,.training-match)::after{background-color:var(--deck-connector)}
+#training-reader[data-module="slides"] .training-match::before{border-color:var(--deck-connector)}
+#training-reader[data-module="slides"] .training-reference:not(.ref-moon,.ref-music) :is(.ref-card h3,.ref-lane>h3,.ref-teaching h3,.ref-basic-device h3,.ref-boundary>b,.ref-boundary h4,.ref-ai-track>h3,.ref-case-band>b){font-weight:900}
+#training-reader[data-module="slides"] .training-reference:not(.ref-moon,.ref-music) :is(.ref-six .ref-card h3,.ref-design-grid .ref-card h3){background:color-mix(in srgb,var(--ref-tone) 12%,white);color:var(--deck-subtitle-ink);box-shadow:inset 0 0 0 1px var(--ref-edge)}
+#training-reader[data-module="slides"] .training-reference:not(.ref-moon,.ref-music) .ref-symbol,#training-reader[data-module="slides"] .training-reference:not(.ref-moon,.ref-music) .ref-arrows>.ref-card+.ref-card::before{background-color:var(--deck-connector)}
+#training-reader[data-module="slides"] .training-reference:not(.ref-moon,.ref-music) mark{font-weight:900}
+#training-reader[data-module="slides"] .training-reference:is(.ref-dial,.ref-alarm,.ref-scarecrow) .ref-cards>.ref-card{padding-top:.4em}
+#training-reader[data-module="slides"] .training-reference:is(.ref-dial,.ref-alarm,.ref-scarecrow) .ref-cards>.ref-card>h3{border-radius:99px}
+.deck-draft-art{width:100%;height:100%;min-width:0;min-height:0;mix-blend-mode:darken}
+.deck-draft-slot{display:grid;place-items:center;width:100%;height:100%;font:900 32px/1 Pretendard,"Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;color:#101a36;white-space:nowrap}
+.ref-alarm .ref-distance{height:2.25em}
+.ref-alarm .ref-distance>.deck-draft-art{max-width:95%}
+.ref-scarecrow .ref-system-io{flex:1.22}
+.deck-teacher-band{padding:.32em .4em}
+.deck-teacher-band span{line-height:1.25}
+.deck-scarecrow-merge{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.45fr);align-items:stretch;gap:.39em;flex:1;min-height:0;width:100%}
+.deck-scarecrow-merge>.ref-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:center;gap:.26em}
+.deck-scarecrow-merge>.ref-card>h3{font-size:.86em;padding:.45em .3em}
+.deck-scarecrow-merge>.ref-symbol{align-self:center}
+</style>
+<script defer src="../../middle/phyCom/common/js/module-navigation.js"></script>
+<script defer src="../../middle/phyCom/common/js/dashboard-lesson-fullscreen.js"></script>
+<script defer src="./training-view.js"></script>
+</head><body>
+<div id="training-reader" data-module="slides"><div class="training-viewport"><div class="training-content"><main class="slide cover" aria-label="연수 표지">
+  <div class="wave" aria-hidden="true"></div>
+  <p class="training-name">경남형 AI·디지털 기반 <span>정보교육 수업모형</span> 개발 연수</p>
+  <div class="cover-body">
+    <img class="cover-art" src="../../assets/images/teacher-character-left.png" alt="연수 교사 캐릭터">
+    <div class="cover-copy">
+      <h1>피지컬 컴퓨팅 기반의<br><strong class="title-second"><span>확장적 문제 해결</span> 수업</strong></h1>
+      <p class="subject">개별 장치의 탐구에서 <strong>창의적 문제 해결</strong>까지</p>
+      <div class="details"><span class="date"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg>2026.12.11.Fri.</span><span class="divider"></span><span>◷ &nbsp;18:30 ~ 20:30</span></div>
+    </div>
+    <img class="cover-art" src="../../assets/images/scarecrow-project.png" alt="빙글빙글 허수아비 프로젝트">
+  </div>
+  <p class="speaker">○○중학교 &nbsp;|&nbsp; ○○○</p>
+</main><section class="slide lesson agenda-slide" hidden aria-label="연수 전체 흐름"><div class="training-heading"><h2 class="training-title" data-title-icon="calendar"><span>연수 <strong>전체 흐름</strong></span></h2></div>
+  <div class="agenda">
+    <article>
+      <h3>1부 · <strong>수업모형 이해</strong></h3>
+      <ol>
+        <li><img src="../../assets/images/overview-step-2.png" alt="">개발 배경</li>
+        <li><img src="../../assets/images/overview-step-4.png" alt="">수업모형 구조</li>
+        <li><img src="../../assets/images/overview-laptop.png" alt="">실제 웹교재 사례</li>
+        <li><img src="../../assets/images/overview-step-5.png" alt="">2부 실습 안내</li>
+      </ol>
+    </article>
+    <div class="agenda-arrow" aria-hidden="true"></div>
+    <article>
+      <h3>2부 · <strong>수업 설계 실습</strong></h3>
+      <ol>
+        <li><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#142746" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#3287db" d="M12 24c17-5 33-4 48 6 15-10 31-11 48-6v55c-20-4-33-1-48 10-13-10-30-13-48-10z"/><path fill="#fff" d="M20 17c15-5 29-3 40 7 11-10 25-12 40-7v53c-15-2-29 2-40 12-11-10-25-14-40-12zM60 24v58"/><path stroke="#68a7ec" d="M29 29c8-1 16 0 22 4m-22 9c8-1 16 0 22 4m-22 9c8-1 16 0 22 4m18-26c6-4 14-5 22-4m-22 17c6-4 14-5 22-4m-22 17c6-4 14-5 22-4"/><path fill="#49c77b" stroke="#177744" d="M79 14h13v24l-6-5-7 5z"/></svg>교과서 분석</li>
+        <li><img src="../../assets/images/overview-step-3.png" alt="">중간 과제 설계</li>
+        <li><img src="../../assets/images/overview-step-1.png" alt="">모둠별 결과 공유</li>
+        <li><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#142746" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#67b7f5" d="M24 15a4 4 0 0 1 8 2L17 86a4 4 0 0 1-8-2z"/><path fill="#fff" d="M32 20c21-10 38 21 70 8L92 66c-27 10-51-19-68-6z"/><path fill="#20335b" stroke="none" d="M32 20q8-4 18 0l-5 13-15-3zm13 13 18 8-4 11-17-7zm18 8q8 5 18 6l-4 13-18-8zm18 6 17-4-4 12-17 5zm-39-2-4 14-14 1 3-14z"/><path stroke="#eda516" d="m99 18 5-9m0 15 9-4m-7 11h8"/></svg>마무리</li>
+      </ol>
+    </article>
+  </div>
+</section><section class="slide lesson concerns" hidden aria-label="피지컬 컴퓨팅, 어떻게 가르칠까?">
+  <div class="training-heading"><h2 class="training-title" data-title-icon="question"><span>피지컬 컴퓨팅, <strong>어떻게 가르칠까?</strong></span></h2></div>
+  <svg class="concern-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="concern-blue" x2=".75" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#dceeff"/></linearGradient>
+      <linearGradient id="concern-violet" x2=".75" y2="1"><stop stop-color="#f9f5ff"/><stop offset="1" stop-color="#e8ddff"/></linearGradient>
+      <clipPath id="concern-board"><polygon points="252,348 258,320 281,314 284,303 365,278 379,284 407,344 414,369 401,378 297,403 282,397 275,381 256,372"/></clipPath>
+      <clipPath id="concern-books"><polygon points="118,514 137,495 193,471 221,484 253,514 263,536 261,549 269,565 264,581 192,614 172,611 122,586 115,565"/></clipPath>
+      <clipPath id="concern-students"><polygon points="197,777 203,748 219,725 237,716 264,716 278,730 310,729 325,715 347,707 373,710 387,725 396,748 398,796 384,815 359,828 231,832 202,816"/></clipPath>
+      <clipPath id="concern-calendar"><polygon points="1019,369 1031,315 1044,306 1056,306 1058,290 1070,291 1072,304 1086,304 1091,291 1104,291 1105,304 1118,304 1122,292 1134,295 1135,306 1146,307 1157,322 1151,365 1154,382 1143,397 1128,402 1021,399 1016,386"/></clipPath>
+      <clipPath id="concern-laptop"><polygon points="1138,513 1254,497 1264,506 1273,549 1276,556 1291,558 1297,581 1287,608 1268,623 1188,623 1141,596 1137,585"/></clipPath>
+      <clipPath id="concern-clipboard"><polygon points="1110,735 1125,720 1147,715 1151,701 1168,695 1180,708 1206,706 1220,719 1228,746 1246,744 1254,759 1234,782 1240,813 1227,828 1144,843 1126,828"/></clipPath>
+      <path id="concern-accent" d="M-9 1l-4-4M-2-1l-1-7M5 0l4-5" fill="none" stroke="#ffc329" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </defs>
+  </svg>
+  <div class="concern-grid">
+    <img class="thinking-art" src="../../assets/images/teacher-thinking.png" alt="노트북 앞에서 수업을 고민하는 교사">
+    <p class="bubble left r1">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M11 50C11 19 41 5 127 5c91 0 125 13 125 43 0 11-5 21-15 28l18 18-34-11c-19 7-47 10-91 10C48 93 11 80 11 50Z"/>
+        <use href="#concern-accent" x="14" y="10"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="249 278 163 127" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-board)"/></svg>
+      <span><span class="bubble-phrase"><strong>오렌지보드</strong>는</span> <span class="bubble-phrase">한 번도</span> <span class="bubble-phrase">사용해 본</span> <span class="bubble-phrase">적이 없는데…</span></span>
+    </p>
+    <p class="bubble left r2">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M8 50C8 20 38 6 125 6c83 0 118 11 126 35l15 9-15 8c-8 25-43 36-126 36C38 94 8 80 8 50Z"/>
+        <use href="#concern-accent" x="12" y="10"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="116 471 154 144" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-books)"/></svg>
+      <span><span class="bubble-phrase"><strong>교과서 예제</strong>만</span> <span class="bubble-phrase">따라 하면</span> <span class="bubble-phrase">충분할까?</span></span>
+    </p>
+    <p class="bubble left r3">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M11 50C11 20 44 7 128 7c43 0 73 3 92 10l35-9-18 17c10 7 15 16 15 26 0 29-35 42-124 42C44 93 11 80 11 50Z"/>
+        <use href="#concern-accent" x="19" y="15"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="197 708 202 125" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-students)"/></svg>
+      <span><span class="bubble-phrase">학생들이</span> <span class="bubble-phrase"><strong>스스로 문제를</strong></span> <span class="bubble-phrase"><strong>해결</strong>하게 하려면?</span></span>
+    </p>
+    <p class="bubble right r1">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M11 50C11 19 41 5 127 5c91 0 125 13 125 43 0 11-5 21-15 28l18 18-34-11c-19 7-47 10-91 10C48 93 11 80 11 50Z" transform="translate(270 0) scale(-1 1)"/>
+        <use href="#concern-accent" x="246" y="10"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="1016 288 143 118" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-calendar)"/></svg>
+      <span><span class="bubble-phrase"><strong>한 학기 수업</strong>을</span> <span class="bubble-phrase">어떻게 구성하지?</span></span>
+    </p>
+    <p class="bubble right r2">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M8 50C8 20 38 6 125 6c83 0 118 11 126 35l15 9-15 8c-8 25-43 36-126 36C38 94 8 80 8 50Z" transform="translate(270 0) scale(-1 1)"/>
+        <use href="#concern-accent" x="250" y="15"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="1136 496 161 129" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-laptop)"/></svg>
+      <span><span class="bubble-phrase">개별 장치 실습을</span> <span class="bubble-phrase"><strong>프로젝트</strong>로</span> <span class="bubble-phrase">어떻게 연결하지?</span></span>
+    </p>
+    <p class="bubble right r3">
+      <svg class="bubble-shape" viewBox="0 0 270 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bubble-outline" d="M11 50C11 20 44 7 128 7c43 0 73 3 92 10l35-9-18 17c10 7 15 16 15 26 0 29-35 42-124 42C44 93 11 80 11 50Z" transform="translate(270 0) scale(-1 1)"/>
+        <use href="#concern-accent" x="247" y="17"/>
+      </svg>
+      <svg class="bubble-icon" viewBox="1110 696 143 147" aria-hidden="true"><image href="../../assets/images/teacher-thinking-draft.png" width="1672" height="941" clip-path="url(#concern-clipboard)"/></svg>
+      <span><span class="bubble-phrase">무엇을 어떻게</span> <span class="bubble-phrase"><strong>평가</strong>하지?</span></span>
+    </p>
+  </div>
+</section>
+<section class="slide lesson diagram-slide training-flow-slide textbook-flow" hidden aria-label="교과서 수업 구성"><div class="training-heading"><h2 class="training-title" data-title-icon="book"><span>교과서의 <strong>피지컬 컴퓨팅 수업 구성</strong></span></h2></div><div class="training-flow-layout book-only"><div class="training-flow-stack"><div class="training-flow-row tone-0" style="--row:2"><strong><b>1</b> 개별 모듈 학습</strong><span>입력·출력 장치의<br>기본 개념과 작동 원리 이해</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-module-icons.png" alt=""></div></div><div class="training-flow-row tone-1" style="--row:3"><strong><b>2</b> 예제 실습</strong><span>교과서 예제 프로그램으로<br>기본 동작 확인</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-basic-practice.png" alt=""></div></div><div class="training-flow-row tone-4" style="--row:6"><strong><b>3</b> 프로젝트 과제</strong><span>여러 장치를 활용한<br>복합 문제 해결</span><div class="training-flow-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div></div></div></div></section><section class="slide lesson diagram-slide training-flow-slide compare-flow" hidden aria-label="교과서와 개발 수업모형 비교"><div class="training-heading"><h2 class="training-title" data-title-icon="compass"><span>교과서와 개발 수업모형의 <strong>구성 흐름 비교</strong></span></h2></div><div class="training-flow-compare"><h3 class="book-heading"><img class="training-book-icon" src="../../assets/images/overview-book.png" alt="">교과서 구성</h3><h3 class="model-heading">개발 수업모형 <small>(단계적 확장 흐름)</small></h3><div class="training-book-row tone-0" style="--row:2"><strong><b>1</b> 개별 모듈 학습</strong><small>기본 개념·원리</small></div><span class="training-match" style="--row:2" aria-hidden="true">⟶</span><div class="training-book-row tone-1" style="--row:3"><strong><b>2</b> 예제 실습</strong><small>기본 동작 확인</small></div><span class="training-match" style="--row:3" aria-hidden="true">⟶</span><div class="training-book-row tone-4" style="--row:6"><strong><b>3</b> 프로젝트 과제</strong><small>복합 문제 해결</small></div><span class="training-match" style="--row:6" aria-hidden="true">⟶</span><div class="training-book-gap" aria-hidden="true">↓</div><div class="training-middle-outline"></div><div class="training-middle-label">추가된<br>중간 과제</div><div class="training-flow-row tone-0" style="--row:2"><strong><b>1</b> 개별 모듈 학습</strong><span>입력·출력 장치의<br>기본 개념과 작동 원리 이해</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-module-icons.png" alt=""></div></div><div class="training-flow-row tone-1" style="--row:3"><strong><b>2</b> 예제 실습</strong><span>교과서 예제 프로그램으로<br>기본 동작 확인</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-basic-practice.png" alt=""></div></div><div class="training-flow-row tone-2" style="--row:4"><strong><b>3</b> 응용 과제</strong><span>배운 지식과 기능을<br>새로운 상황에 적용</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-application-task.png" alt=""></div></div><div class="training-flow-row tone-3" style="--row:5"><strong><b>4</b> 연결·조합 과제</strong><span>여러 장치의 기능과 코드<br>연결·조합을 통한 문제 해결</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-combination-task2.png" alt=""></div></div><div class="training-flow-row tone-4" style="--row:6"><strong><b>5</b> 프로젝트 과제</strong><span>여러 장치를 활용한<br>복합 문제 해결</span><div class="training-flow-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div></div></div><p class="key">개발 수업모형은 교과서의 기본 흐름(①~③)을 바탕으로 <mark>응용 과제(③)</mark>와 <mark>연결·조합 과제(④)</mark>를 추가하여<br>지식의 활용 범위를 넓히고, 문제 해결 경험을 <strong class="expansion-emphasis">단계적으로 확장</strong>합니다.</p></section><section class="slide lesson diagram-slide training-flow-slide middle-flow" hidden aria-label="중간 과제의 역할"><div class="training-heading"><h2 class="training-title" data-title-icon="compass"><span>학습을 연결하고 확장하는 <strong>중간 과제</strong></span></h2></div><div class="training-flow-layout middle-only"><div class="training-flow-stack"><div class="training-middle-outline"></div><div class="middle-stage-label">중간 과제<br><small>(확장·연결)</small></div><div class="training-flow-row tone-0" style="--row:2"><strong><b>1</b> 개별 모듈 학습</strong><span>입력·출력 장치의 기본 개념과 작동 원리 이해</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-module-icons.png" alt=""></div></div><div class="training-flow-row tone-1" style="--row:3"><strong><b>2</b> 예제 실습</strong><span>교과서 예제 프로그램으로 기본 동작 확인</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-basic-practice.png" alt=""></div></div><div class="training-flow-row tone-2" style="--row:4"><strong><b>3</b> 응용 과제</strong><span>배운 지식과 기능을 새로운 상황에 적용</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-application-task.png" alt=""></div></div><div class="training-flow-row tone-3" style="--row:5"><strong><b>4</b> 연결·조합 과제</strong><span>여러 장치의 기능과 코드를 연결·조합하여 문제 해결</span><div class="training-flow-art"><img src="../../assets/images/training-261211/tr-combination-task2.png" alt=""></div></div><div class="training-flow-row tone-4" style="--row:6"><strong><b>5</b> 프로젝트 과제</strong><span>여러 장치를 활용한 복합 문제 해결</span><div class="training-flow-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div></div></div><aside class="training-flow-note"><div class="middle-definition"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-2c0-1.6-3-3.2-3-6a6 6 0 1 1 12 0c0 2.8-3 4.4-3 6v2z M10 21h4" fill="#ffe24c" stroke="#123c82" stroke-width="1.7" stroke-linecap="round"/></svg>중간 과제란?</h3><p>개별 장치의 학습과 프로젝트 사이에서 배운 지식과 기능을 <mark>다른 상황에 적용하고 연결·조합·변형</mark>하는 과제</p></div><div class="middle-role"><h3>중간 과제의 역할</h3><div class="middle-role-body"><ul><li>배운 지식의 이해를 깊게 함</li><li>문제 해결 경험을 단계적으로 확장</li><li>복합 프로젝트를 스스로 해결할 수 있도록 지원</li></ul><div class="middle-role-art"><img src="../../assets/images/training-261211/tr-combination-task2.png" alt=""><img src="../../assets/images/scarecrow-project.png" alt=""></div></div></div></aside></div></section><section class="slide lesson diagram-slide training-reference ref-expansion" data-reveal-count="1" hidden aria-label="중간 과제를 통한 학습의 확장"><div class="training-heading"><h2 class="training-title" data-title-icon="puzzle"><span>중간 과제를 통한 <strong>학습의 확장</strong></span></h2></div><p class="ref-intro">중간 과제를 해결하는 과정에서 학생의 <strong>지식과 기능은 이렇게 확장</strong>됩니다.</p><ol class="ref-cards"><li class="ref-card ref-blue"><h3>연결하기</h3><div class="exp-overlay" data-reveal="1" hidden><strong>배운 지식 + 새로운 지식 → 문제 해결</strong><small>예시 · 달의 모양과 위치 표현 / 음악 연주</small></div><div class="ref-art"><div class="exp-link"><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="가변저항"><span class="ref-symbol connector-right" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-application-moon.png" alt="엔트리 창의 달 모양 변화"></div><div class="exp-link"><img src="../../assets/images/training-261211/tr-module-buzzer.png" alt="수동버저"><span class="ref-symbol connector-right" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-application-speaker.png" alt="스피커와 음표"></div></div></li><li class="ref-card ref-yellow"><h3>조합하기</h3><div class="exp-overlay" data-reveal="1" hidden><strong>여러 장치 기능 → 더 큰 문제 해결</strong><small>예시 · 다이얼 방향 표지판 / 거리 감지 경보기</small></div><div class="ref-art"><div class="exp-pairs"><div class="exp-pair"><div class="exp-devices"><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="가변저항"><span class="ref-symbol connector-plus" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-module-servo.png" alt="서보모터"></div><span class="ref-symbol connector-down-right" aria-hidden="true"></span></div><div class="exp-pair"><div class="exp-devices"><img src="../../assets/images/training-261211/tr-module-ultrasonic.png" alt="초음파 센서"><span class="ref-symbol connector-plus" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-module-buzzer.png" alt="수동버저"></div><span class="ref-symbol connector-down-left" aria-hidden="true"></span></div></div><div class="exp-project-frame"><img class="exp-projects" src="../../assets/images/training-261211/tr-combination-task2.png" alt="다이얼 방향 표지판과 거리 감지 경보기"></div></div></li><li class="ref-card ref-green"><h3>변형하기</h3><div class="exp-overlay" data-reveal="1" hidden><strong>기존 코드 수정·재구성</strong><small>예시 · 측정 거리에 따라 경고음 제어하기</small></div><div class="ref-art"><div class="exp-code-image"><img class="exp-code-source" src="../../assets/images/training-261211/tr-code-transformation-v2.png" alt="기존 코드: 만일 거리 &lt; 20 이라면 가까워요 말하기. 변형한 코드: 같은 조건에서 경고음 연주하기 추가."></div></div></li></ol><p class="key ref-key">지식과 기능의 확장 경험이 <mark>더 큰 문제 해결과 창의적 프로젝트</mark>로 이어집니다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-roadmap" hidden aria-label="11차시로 살펴보는 문제 해결의 단계적 확장"><div class="training-heading"><h2 class="training-title" data-title-icon="roadmap"><span>11차시로 살펴보는 문제 해결의 <strong>단계적 확장</strong></span></h2></div><p class="ref-intro">개별 장치 탐구에서 <strong>두 흐름을 연결한 복합 프로젝트</strong>로 단계적으로 확장합니다.</p><div class="ref-legend"><b>과제 구분</b><span class="ref-blue">기본 학습</span><span class="ref-green">응용 과제</span><span class="ref-yellow">중간 과제(연결·조합)</span><span class="ref-purple">프로젝트</span></div><div class="ref-roadmap-body"><div class="ref-lanes"><div class="ref-lane"><h3>흐름 1<small>1~4차시</small></h3><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>1차시</h3><small>(기본)</small><strong>가변저항 탐구</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="가변저항"></div></li><li class="ref-card ref-green"><h3>2차시</h3><small>(응용)</small><strong>달의 모양과<br>위치 표현</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-application-moon.png" alt="엔트리 달 모양 변화"></div></li><li class="ref-card ref-blue"><h3>3차시</h3><small>(기본)</small><strong>서보모터 탐구</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-module-servo.png" alt="서보모터"></div></li><li class="ref-card ref-yellow"><h3>4차시</h3><small>(중간 과제)</small><strong>다이얼 방향 표지판</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-project-dial-sign.png" alt="다이얼 방향 표지판"></div></li></ol></div><div class="ref-lane"><h3>흐름 2<small>5~7차시</small></h3><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>5차시</h3><small>(기본)</small><strong>초음파 센서 탐구</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-module-ultrasonic.png" alt="초음파 센서"></div></li><li class="ref-card ref-green roadmap-basic-applied"><h3>6차시</h3><small>(<span class="ref-blue">기본</span> → 응용)</small><strong>수동버저 탐구·음악 표현</strong><div class="ref-art roadmap-buzzer-flow"><img src="../../assets/images/training-261211/tr-module-buzzer.png" alt="수동버저"><span class="ref-symbol connector-right" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-application-speaker.png" alt="스피커와 음표"></div></li><li class="ref-card ref-yellow"><h3>7차시</h3><small>(중간 과제)</small><strong>거리 감지 경보기</strong><div class="ref-art"><img src="../../assets/images/training-261211/tr-project-distance-alarm.png" alt="초음파 센서와 꼬깔콘 거리 감지 경보기"></div></li></ol></div></div><div class="ref-merge" aria-hidden="true"><svg viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M0 50H15Q30 50 30 65V100H52M0 150H15Q30 150 30 135V100" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 89 56 100 45 111" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><ol class="ref-cards ref-arrows ref-projects"><li class="ref-card ref-purple"><h3>8~9차시 · 프로젝트</h3><p>빙글빙글 허수아비</p><div class="ref-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div><p class="ref-example">여러 기능 통합·검증</p></li><li class="ref-card ref-purple"><h3>10~11차시 · 개선</h3><p>코드 분석·개선</p><div class="ref-art roadmap-code-flow"><img src="../../assets/images/training-261211/tr-project-code-analysis.png" alt="10차시 코드 분석"><span class="ref-symbol connector-down" aria-hidden="true"></span><img src="../../assets/images/training-261211/tr-project-code-improvement.png" alt="11차시 코드 개선 및 검증"></div><p class="ref-example">기능 개선·확장</p></li></ol></div><p class="key ref-key">배운 지식과 기능을 연결·통합하여 문제 해결의 범위를 넓힌다. <small>학생 주도 생활 문제 해결 프로젝트는 별도 시수로 운영</small></p></section>
+<section class="slide lesson diagram-slide training-reference ref-process" hidden aria-label="각 과제는 어떻게 해결해 나갈까?"><div class="training-heading"><h2 class="training-title" data-title-icon="cycle"><span>각 과제는 어떻게 <strong>해결해 나갈까?</strong></span></h2></div><p class="ref-intro">경남형 정보교육 <mark>6단계</mark> 문제 해결 과정</p><ol class="ref-cards ref-arrows ref-six"><li class="ref-card ref-purple"><h3><b>1</b>문제 발견</h3><div class="ref-art"><img src="../../assets/images/theme-discover.png" alt=""></div></li><li class="ref-card ref-purple"><h3><b>2</b>문제 구조화</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div></li><li class="ref-card ref-purple"><h3><b>3</b>컴퓨팅 설계</h3><div class="ref-art"><img src="../../assets/images/overview-step-4.png" alt=""></div></li><li class="ref-card ref-purple"><h3><b>4</b>구현</h3><div class="ref-art"><img src="../../assets/images/overview-laptop.png" alt=""></div></li><li class="ref-card ref-purple"><h3><b>5</b>테스트·개선</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div></li><li class="ref-card ref-purple"><h3><b>6</b>공유·확장</h3><div class="ref-art"><img src="../../assets/images/overview-step-6.png" alt=""></div></li></ol><div class="ref-teaching"><h3>교수·학습 방식<small>6단계 전반에서 활용</small></h3><span class="ref-blue">직접교수</span><span class="ref-green">능동학습</span><span class="ref-yellow">명료화</span></div><p class="key ref-key">과제의 특성과 학습 목적에 따라 필요한 단계를 중심으로 <mark>유연하게 운영</mark>한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-basic" hidden aria-label="교과서 기본 실습 시연"><div class="training-heading"><h2 class="training-title" data-title-icon="book"><span>교과서 <strong>기본 실습 시연</strong></span></h2></div><p class="ref-intro"><strong>입출력 연결 확인 코드</strong>와 <strong>교과서 기본 예제</strong>를 시연합니다.</p><div class="ref-basic-grid demo-links" aria-label="기본 모듈 웹교재 시연"><article class="ref-basic-device"><h3>가변저항</h3><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt=""><div class="ref-basic-check">입력값 확인</div><strong>볼륨 크기 조절</strong><a href="./lessons.html?session=1" aria-label="가변저항 시연하기">▶ 시연하기</a></article><article class="ref-basic-device"><h3>서보모터</h3><img src="../../assets/images/training-261211/tr-module-servo.png" alt=""><div class="ref-basic-check">회전 각도 제어</div><strong>룰렛 화살표</strong><a href="./lessons.html?session=3" aria-label="서보모터 시연하기">▶ 시연하기</a></article><article class="ref-basic-device"><h3>초음파 센서</h3><img src="../../assets/images/training-261211/tr-module-ultrasonic.png" alt=""><div class="ref-basic-check">거리 측정</div><strong>거리 감지 램프</strong><a href="./lessons.html?session=5" aria-label="초음파 센서 시연하기">▶ 시연하기</a></article><article class="ref-basic-device"><h3>수동버저</h3><img src="../../assets/images/training-261211/tr-module-buzzer.png" alt=""><div class="ref-basic-check">도·미·솔 연주</div><strong>생일축하노래</strong><a href="./lessons.html?demo=buzzer-basic" aria-label="수동버저 시연하기">▶ 시연하기</a></article></div></section>
+<section class="slide lesson diagram-slide training-reference training-presentation ref-case ref-moon" hidden aria-label="배운 지식을 새로운 상황에 적용하기">
+<div class="training-heading"><h2 class="training-title" data-title-icon="bulb"><span>중간 과제 예시 ① <strong>달의 모양과 위치 표현하기</strong></span></h2></div>
+<div class="moon-context">
+  <p><b class="presentation-label">관련 단원</b><span>가변저항(아날로그 입력) · 변수 · 좌표 · 조건</span></p>
+  <p><b class="presentation-label">학습 목표</b><span>입력값을 활용하여 달의 모양과 위치를 규칙에 따라 표현할 수 있다.</span></p>
+</div>
+<div class="moon-layout">
+  <article class="ref-card ref-blue moon-panel moon-problem">
+    <h3 class="presentation-label">？ 문제 상황</h3>
+    <p><strong class="presentation-key">가변저항</strong>을 돌려 <strong class="presentation-key">달의 모양</strong>이 바뀌고 <strong class="presentation-key">위치</strong>가 이동하는 장면을 만들어 보자!</p>
+    <div class="moon-dial">
+      <svg viewBox="0 0 104 34" fill="none" aria-hidden="true">
+        <path d="M9 26Q52-13 95 26M11 14L9 26l13-1m71-11 2 12-13-1" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="좌우로 돌려 입력값을 바꾸는 가변저항">
+    </div>
+  </article>
+  <figure class="moon-scene">
+    <svg class="moon-scene-art" viewBox="338 267 314 354" role="img" aria-label="밤하늘에서 모양과 위치가 차례대로 바뀌는 달">
+      <clipPath id="moon-scene-crop"><rect x="338" y="267" width="314" height="354"/></clipPath>
+      <image href="../../assets/images/training-261211/tr1-09-moon-application-draft.png" width="1670" height="942" clip-path="url(#moon-scene-crop)"/>
+    </svg>
+    <figcaption class="demo-links"><a href="./lessons.html?session=2">달 과제 시연 ↗</a></figcaption>
+  </figure>
+  <ol class="ref-cards ref-arrows moon-steps">
+    <li class="ref-card ref-green moon-panel moon-process">
+      <h3 class="presentation-label">① 계획하기</h3><img src="../../assets/images/overview-step-3.png" alt="">
+      <ul><li><span><strong class="presentation-key">단계 수</strong> 정하기<br>(예: 8단계)</span></li><li><span><strong class="presentation-key">위치 변화 규칙</strong> 찾기<br>(X좌표, 간격)</span></li></ul>
+    </li>
+    <li class="ref-card ref-blue moon-panel moon-process">
+      <h3 class="presentation-label">② 구현하기</h3>
+      <svg class="moon-code-art" viewBox="1054 309 183 121" role="img" aria-label="엔트리 코드 블록이 보이는 노트북">
+        <clipPath id="moon-code-crop"><rect x="1054" y="309" width="183" height="121"/></clipPath>
+        <image href="../../assets/images/training-261211/tr1-09-moon-application-draft.png" width="1670" height="942" clip-path="url(#moon-code-crop)"/>
+      </svg>
+      <ul><li><span><strong class="presentation-key">입력값</strong>을 단계로 변환</span></li><li><span><strong class="presentation-key">모양</strong>을 단계별로 표현</span></li><li><span><strong class="presentation-key">위치 계산</strong> 규칙 적용</span></li></ul>
+    </li>
+    <li class="ref-card ref-purple moon-panel moon-process">
+      <h3 class="presentation-label">③ 확인하기</h3><img src="../../assets/images/overview-step-2.png" alt="">
+      <ul><li><span>단계 수를 바꿔 작동 확인</span></li><li><span>움직임을 살펴보고 개선하기</span></li></ul>
+    </li>
+  </ol>
+</div>
+<div class="moon-results">
+  <div class="moon-phase-result"><b class="moon-band-label presentation-label">활동 결과 예시</b><svg class="ref-moon-phases" viewBox="274 665 696 80" role="img" aria-label="활동 결과에 나타나는 여덟 단계의 달 모양">
+    <clipPath id="moon-results-crop"><rect x="274" y="665" width="696" height="80"/></clipPath>
+    <image href="../../assets/images/training-261211/tr1-09-moon-application-draft.png" width="1670" height="942" clip-path="url(#moon-results-crop)"/>
+  </svg></div>
+  <div class="moon-extension">
+    <b class="moon-band-label presentation-label"><img src="../../assets/images/theme-ideas.png" alt="">확장 아이디어</b>
+    <ul><li>달의 <strong class="presentation-key">크기·색</strong>도 바꿔 보기</li><li>단계 수를 바꿔 <strong class="presentation-key">규칙 일반화</strong></li></ul>
+  </div>
+</div>
+<p class="key ref-key moon-summary">
+  <svg class="moon-summary-icon" viewBox="191 793 126 118" aria-hidden="true">
+    <clipPath id="moon-summary-crop"><rect x="191" y="793" width="126" height="118"/></clipPath>
+    <image href="../../assets/images/training-261211/tr1-09-moon-application-draft.png" width="1670" height="942" clip-path="url(#moon-summary-crop)"/>
+  </svg>
+  <span>입력값을 단계로 바꿔 달의 모양과 위치를 <mark>한 코드로 표현</mark>한다.</span>
+</p>
+</section>
+<section class="slide lesson diagram-slide training-reference training-presentation ref-case ref-music" hidden aria-label="음악 지식을 코드로 표현하기">
+  <div class="training-heading"><h2 class="training-title" data-title-icon="music"><span>음악 지식을 <strong>코드로 표현하기</strong></span></h2></div>
+  <div class="music-draft-layout">
+    <div class="music-at music-intro-band" style="--x:27;--y:123;--w:1621;--h:85" aria-hidden="true"></div>
+    <svg class="music-at music-intro-icon" style="--x:98;--y:125;--w:90;--h:78" viewBox="98 125 90 78" aria-hidden="true">
+      <clipPath id="music-target-art"><rect x="98" y="125" width="90" height="78"/></clipPath>
+      <image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-target-art)"/>
+    </svg>
+    <div class="music-at music-intro-copy" style="--x:200;--y:128;--w:1425;--h:74"><p><strong>음악의 요소</strong>(음높이·음표 길이)를 <mark>알고리즘</mark>으로 구성하여 <strong>코드로 표현</strong>해 봅니다.</p></div>
+    <div class="music-at music-panel-bg music-panel-blue" style="--x:27;--y:269;--w:712;--h:400" aria-hidden="true"></div>
+    <div class="music-at music-panel-bg music-panel-green" style="--x:778;--y:269;--w:870;--h:404" aria-hidden="true"></div>
+    <h3 class="music-at music-panel-title music-panel-title-blue presentation-label" style="--x:74;--y:235;--w:620;--h:73">① 음높이·음표 길이의 코드화</h3>
+    <h3 class="music-at music-panel-title music-panel-title-green presentation-label" style="--x:858;--y:235;--w:710;--h:73">② 연주 순서에 맞게 코드 구성하기</h3>
+    <svg class="music-at music-score-art" style="--x:43;--y:324;--w:324;--h:187" viewBox="43 324 324 187" aria-hidden="true">
+      <clipPath id="music-score-crop"><rect x="43" y="324" width="324" height="187"/></clipPath>
+      <image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-score-crop)"/>
+      <path d="M270.4 396V442" fill="none" stroke="#fac607" stroke-width="9.8" stroke-linecap="round"/>
+    </svg>
+    <div class="music-at music-note-values" style="--x:419;--y:326;--w:280;--h:191" role="table" aria-label="음높이와 음표 길이의 입력값 예시">
+      <div role="row"><span role="cell">도(60)</span><span role="cell">4분음표</span></div>
+      <div role="row"><span role="cell">레(62)</span><span role="cell">4분음표</span></div>
+      <div role="row"><span role="cell">미(64)</span><span role="cell">2분음표</span></div>
+    </div>
+    <div class="music-at music-note-dots" style="--x:511;--y:513;--w:86;--h:37" aria-hidden="true">⋯</div>
+    <svg class="music-at music-link-arrow" style="--x:723;--y:404;--w:66;--h:66" viewBox="723 404 66 66" aria-hidden="true">
+      <clipPath id="music-link-arrow-crop"><rect x="723" y="404" width="66" height="66"/></clipPath>
+      <image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-link-arrow-crop)"/>
+    </svg>
+        <svg class="music-draft-blocks music-at" style="--x:809;--y:323;--w:612;--h:217" viewBox="19 8 612 217">
+          <title>음표를 넣어 만든 함수와 해당 함수를 두 번 호출하는 코드 예시</title>
+          <defs>
+            <clipPath id="music-block-art-crop"><rect x="19" y="8" width="612" height="217"/></clipPath>
+            <linearGradient id="music-call-cover"><stop stop-color="#7b32d8"/><stop offset="1" stop-color="#702bd0"/></linearGradient>
+          </defs>
+          <image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" x="-790" y="-315" width="1672" height="941" clip-path="url(#music-block-art-crop)" aria-hidden="true"/>
+          <!-- Only the text areas are covered. The draft supplies the block silhouette, borders, and icons. -->
+          <g aria-hidden="true">
+            <rect x="51" y="23" width="68" height="40" rx="4" fill="#973ce2"/>
+            <rect x="148" y="25" width="163" height="37" rx="17" fill="#fef5fd"/>
+            <rect x="110" y="87" width="40" height="32" rx="3" fill="#0bdffd"/>
+            <rect x="136" y="85" width="69" height="36" rx="15" fill="#cbf6f9"/>
+            <rect x="213" y="85" width="106" height="35" rx="15" fill="#c9fbfc"/>
+            <rect x="110" y="142" width="40" height="34" rx="3" fill="#0bdffd"/>
+            <rect x="136" y="141" width="69" height="36" rx="15" fill="#cbf6f9"/>
+            <rect x="213" y="141" width="106" height="35" rx="15" fill="#c9fbfc"/>
+            <rect x="430" y="71" width="155" height="40" rx="4" fill="url(#music-call-cover)"/>
+            <rect x="430" y="143" width="155" height="40" rx="4" fill="url(#music-call-cover)"/>
+          </g>
+          <foreignObject x="54" y="24" width="63" height="39"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-light">함수</span></foreignObject>
+          <foreignObject x="146" y="24" width="167" height="39"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-purple">A구간 연주</span></foreignObject>
+          <foreignObject x="113" y="88" width="92" height="31"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-note-value">도(60)</span></foreignObject>
+          <foreignObject x="213" y="87" width="106" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text">4분음표</span></foreignObject>
+          <foreignObject x="113" y="143" width="92" height="32"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-note-value">레(62)</span></foreignObject>
+          <foreignObject x="213" y="141" width="106" height="35"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text">4분음표</span></foreignObject>
+          <foreignObject x="427" y="74" width="154" height="34"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-light">A구간 연주</span></foreignObject>
+          <foreignObject x="427" y="147" width="154" height="34"><span xmlns="http://www.w3.org/1999/xhtml" class="music-block-text music-block-light">A구간 연주</span></foreignObject>
+        </svg>
+    <div class="music-at music-reuse-note" style="--x:1422;--y:365;--w:217;--h:152">반복 구절을<br>함수로 만들어<br>재사용</div>
+    <div class="music-at music-caption music-caption-blue" style="--x:55;--y:563;--w:668;--h:81"><p>음의 높이와 길이를 코드의 <mark>입력값</mark>으로 표현</p></div>
+    <div class="music-at music-caption music-caption-green" style="--x:807;--y:555;--w:818;--h:100"><p>연주 순서에 맞게 코드를 구성하고,<br>반복 구절은 <mark>함수</mark>로 간결하게 표현</p></div>
+    <div class="music-at music-work-band" style="--x:26;--y:692;--w:1625;--h:92" aria-hidden="true"></div>
+    <div class="music-at music-work-label presentation-label" style="--x:26;--y:693;--w:336;--h:89">학생 산출물</div>
+    <div class="music-at music-work-divider" style="--x:386;--y:698;--w:6;--h:77" aria-hidden="true"></div>
+    <div class="music-at music-work-title" style="--x:419;--y:700;--w:520;--h:74"><svg viewBox="460 706 63 64" aria-hidden="true"><clipPath id="music-song-icon"><rect x="460" y="706" width="63" height="64"/></clipPath><image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-song-icon)"/></svg>언제나 몇 번이라도</div>
+    <aside class="music-at music-demo demo-links" style="--x:1018;--y:698;--w:589;--h:75" aria-label="학생 작품 시연">
+      <a href="./lessons.html?demo=buzzer-demo"><svg viewBox="1048 707 72 60" aria-hidden="true"><clipPath id="music-link-icon"><rect x="1048" y="707" width="72" height="60"/></clipPath><image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-link-icon)"/></svg>수동버저 학생 작품 시연<svg class="music-external-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </aside>
+    <div class="music-at music-summary-band" style="--x:26;--y:804;--w:1625;--h:117" aria-hidden="true"></div>
+    <svg class="music-at music-summary-icon" style="--x:75;--y:807;--w:125;--h:104" viewBox="75 807 125 104" aria-hidden="true">
+      <clipPath id="music-summary-art"><rect x="75" y="807" width="125" height="104"/></clipPath>
+      <image href="../../assets/images/training-261211/tr1-10-music-application-draft.png" width="1672" height="941" clip-path="url(#music-summary-art)"/>
+    </svg>
+    <div class="music-at music-summary-divider" style="--x:225;--y:817;--w:5;--h:88" aria-hidden="true"></div>
+    <div class="music-at music-summary-copy" style="--x:267;--y:806;--w:1340;--h:111"><p>음악 지식을 코드로 표현하며 <mark>알고리즘 구성 능력</mark>을 기르고,<br><mark>코드 재사용</mark>의 효율성을 경험한다.</p></div>
+  </div>
+</section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-dial" hidden aria-label="다이얼 방향 표지판"><div class="training-heading"><h2 class="training-title" data-title-icon="sign"><span><strong>다이얼 방향 표지판</strong> <small class="ref-task-tag">연결·조합 과제</small></span></h2></div><p class="ref-intro"><strong>가변저항</strong>과 <strong>서보모터</strong>를 연결하여 <mark>방향을 조절하는 표지판</mark>을 만들어 봅니다.</p><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>가변저항 입력값</h3><div class="ref-art"><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="가변저항"><svg class="deck-draft-art" viewBox="302 322 213 151" aria-hidden="true"><clipPath id="dial-code-art"><rect x="302" y="322" width="213" height="151"/></clipPath><image href="../../assets/images/training-261211/tr1-11-dial-sign-draft.png" width="1672" height="941" clip-path="url(#dial-code-art)"/></svg></div><p class="ref-example">기존 입력 코드에서 <mark>읽어 올 값</mark> 찾기</p></li><li class="ref-card ref-green"><h3>값 변환</h3><div class="ref-art"><div class="ref-value-map"><b>입력값<br>0~1023</b><span>→</span><b>각도<br>0~180°</b></div></div><p class="ref-example">입력 범위를 <mark>각도 범위</mark>로 바꾸기</p></li><li class="ref-card ref-orange"><h3>서보모터 회전 각도</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="1175 305 455 176" role="img" aria-label="서보모터와 방향 표지판"><clipPath id="dial-output-draft"><rect x="1175" y="305" width="455" height="176"/></clipPath><image href="../../assets/images/training-261211/tr1-11-dial-sign-draft.png" width="1672" height="941" clip-path="url(#dial-output-draft)"/></svg></div><p class="ref-example">기존 회전 코드에 <mark>각도 전달</mark></p></li></ol><div class="ref-case-band deck-teacher-band"><b>교사 안내</b><span>두 장치의 기존 코드에서 <mark>입력을 읽는 부분</mark>과 <mark>각도를 지정하는 부분</mark>을 찾아 비교하도록 돕습니다.</span></div><aside class="demo-links" aria-label="다이얼 방향 표지판 관련 웹교재"><a href="./lessons.html?session=4">과제 시연 ↗</a><a href="./lessons.html?session=1">가변저항 ↗</a><a href="./lessons.html?session=3">서보모터 ↗</a></aside><p class="key ref-key">가변저항의 입력값을 서보모터의 <mark>회전 각도</mark>로 활용하려면 어떻게 해야 할까?</p></section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-alarm" hidden aria-label="거리 감지 경보기"><div class="training-heading"><h2 class="training-title" data-title-icon="alert"><span><strong>거리 감지 경보기</strong> <small class="ref-task-tag">연결·조합 과제</small></span></h2></div><p class="ref-intro"><strong>초음파 센서와 수동버저</strong>를 연결하여 <mark>거리에 따라 반응하는 경보기</mark>를 만들어 봅니다.</p><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>① 초음파 센서 거리 측정</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="65 298 292 133" role="img" aria-label="초음파 센서"><clipPath id="alarm-sensor-draft"><rect x="65" y="298" width="292" height="133"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-sensor-draft)"/></svg><svg class="deck-draft-art" viewBox="374 283 181 151" aria-hidden="true"><clipPath id="alarm-input-block"><rect x="374" y="283" width="181" height="151"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-input-block)"/><rect x="420" y="365" width="103" height="39" rx="19.5" fill="#d9fbff"/><foreignObject x="420" y="365" width="103" height="39"><span xmlns="http://www.w3.org/1999/xhtml" class="deck-draft-slot">거리값</span></foreignObject></svg></div><p class="ref-example">입력 코드에서 <mark>측정값</mark> 읽기</p></li><li class="ref-card ref-green"><h3>② 조건 판단</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="704 285 369 148" aria-hidden="true"><clipPath id="alarm-condition-art"><rect x="704" y="285" width="369" height="148"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-condition-art)"/><rect x="807" y="315" width="147" height="39" rx="19.5" fill="#d9fbff"/><foreignObject x="807" y="315" width="147" height="39"><span xmlns="http://www.w3.org/1999/xhtml" class="deck-draft-slot">거리값 ?</span></foreignObject></svg></div><p class="ref-example">측정값과 <mark>기준 거리</mark> 비교</p></li><li class="ref-card ref-orange"><h3>③ 수동버저 제어</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="1207 283 192 148" role="img" aria-label="수동버저"><clipPath id="alarm-buzzer-draft"><rect x="1207" y="283" width="192" height="148"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-buzzer-draft)"/></svg><svg class="deck-draft-art" viewBox="1406 281 202 155" aria-hidden="true"><clipPath id="alarm-output-block"><rect x="1406" y="281" width="202" height="155"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-output-block)"/></svg></div><p class="ref-example">판단 결과에 따른 <mark>출력 제어</mark></p></li></ol><div class="ref-boundary"><b>기준 거리<br>경계 검증</b><div class="ref-blue"><h4>가까울 때</h4><div class="ref-distance"><svg class="deck-draft-art" viewBox="352 607 325 65" aria-hidden="true"><clipPath id="alarm-near-draft"><rect x="352" y="607" width="325" height="65"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-near-draft)"/></svg></div><strong>10 cm</strong></div><div class="ref-green"><h4>같을 때</h4><div class="ref-distance"><svg class="deck-draft-art" viewBox="767 606 348 66" aria-hidden="true"><clipPath id="alarm-equal-draft"><rect x="767" y="606" width="348" height="66"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-equal-draft)"/></svg></div><strong>20 cm</strong></div><div class="ref-orange"><h4>멀 때</h4><div class="ref-distance"><svg class="deck-draft-art" viewBox="1192 605 398 67" aria-hidden="true"><clipPath id="alarm-far-draft"><rect x="1192" y="605" width="398" height="67"/></clipPath><image href="../../assets/images/training-261211/tr1-12-distance-alarm-draft.png" width="1672" height="941" clip-path="url(#alarm-far-draft)"/></svg></div><strong>30 cm</strong></div></div><aside class="demo-links" aria-label="거리 감지 경보기 관련 웹교재"><a href="./lessons.html?demo=buzzer-demo">수동버저 학생 작품 시연 ↗</a><a href="./lessons.html?session=7">7차시 거리 감지 경보기 ↗</a></aside><p class="key ref-key">세 거리에서 예상과 실제를 비교하고, <mark>기준 거리와 같을 때의 동작</mark>을 설명한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-scarecrow" hidden aria-label="빙글빙글 허수아비"><div class="training-heading"><h2 class="training-title" data-title-icon="scarecrow"><span><strong>빙글빙글 허수아비</strong> <small class="ref-project-tag">복합 프로젝트</small></span></h2></div><p class="ref-intro">지금까지 학습한 <strong>장치와 코드</strong>를 <mark>연결·조합</mark>하여 종합 프로젝트를 완성합니다.</p><div class="deck-scarecrow-merge"><div class="ref-card ref-yellow"><svg class="deck-draft-art" viewBox="85 248 169 146" aria-hidden="true"><clipPath id="crow-sign-art"><rect x="85" y="248" width="169" height="146"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-sign-art)"/></svg><h3>다이얼 방향<br>표지판</h3></div><span class="ref-symbol connector-plus" aria-hidden="true"></span><div class="ref-card ref-yellow"><svg class="deck-draft-art" viewBox="570 278 209 90" aria-hidden="true"><clipPath id="crow-alarm-art"><rect x="570" y="278" width="209" height="90"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-alarm-art)"/></svg><h3>거리 감지<br>경보기</h3></div><span class="ref-symbol" aria-hidden="true"></span><div class="ref-card ref-purple"><svg class="deck-draft-art" viewBox="1054 208 298 226" aria-hidden="true"><clipPath id="crow-result-art"><rect x="1054" y="208" width="298" height="226"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-result-art)"/></svg><h3>빙글빙글<br>허수아비</h3></div></div><ol class="ref-cards ref-arrows ref-system-io"><li class="ref-card ref-blue"><h3>① 입력</h3><div class="ref-art"><img src="../../assets/images/training-261211/tr-module-potentiometer.png" alt="가변저항"><svg class="deck-draft-art" viewBox="280 550 244 112" role="img" aria-label="초음파 센서"><clipPath id="crow-input-sonar"><rect x="280" y="550" width="244" height="112"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-input-sonar)"/></svg></div><p class="ref-example"><mark>기준 설정값</mark>과 <mark>거리 측정값</mark> 읽기</p></li><li class="ref-card ref-green"><h3>② 처리</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="692 521 362 145" aria-hidden="true"><clipPath id="crow-condition"><rect x="692" y="521" width="362" height="145"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-condition)"/><rect x="798" y="546" width="143" height="35" rx="17.5" fill="#d9fbff"/><foreignObject x="798" y="546" width="143" height="35"><span xmlns="http://www.w3.org/1999/xhtml" class="deck-draft-slot">거리값 ?</span></foreignObject></svg></div><p class="ref-example"><span class="read-unit">가변저항으로 <mark>감지 거리 기준</mark>을 조절하고</span> <span class="read-unit">거리 측정값과 비교</span></p></li><li class="ref-card ref-orange"><h3>③ 출력</h3><div class="ref-art"><svg class="deck-draft-art" viewBox="1173 524 452 152" role="img" aria-label="서보모터와 수동버저"><clipPath id="crow-output-art"><rect x="1173" y="524" width="452" height="152"/></clipPath><image href="../../assets/images/training-261211/tr1-13-scarecrow-project-draft.png" width="1671" height="941" clip-path="url(#crow-output-art)"/></svg></div><p class="ref-example"><mark>회전 동작</mark>과 <mark>경보음</mark> 출력</p></li></ol><aside class="demo-links" aria-label="기존 웹교재 시연"><a href="./lessons.html?session=8">8차시 허수아비 수업자료 ↗</a></aside><p class="key ref-key">앞서 학습한 코드와 기능을 <mark>재사용·조합·변형</mark>한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-review" hidden aria-label="작동하는 코드에서 더 나은 코드로"><div class="training-heading"><h2 class="training-title" data-title-icon="code"><span>작동하는 코드에서 <strong>더 나은 코드로</strong></span></h2></div><p class="ref-intro">작동하는 코드로 끝내지 않고, <strong>분석·비교·개선</strong>을 통해 더 나은 해결 방법을 찾습니다.</p><div class="ref-cards ref-review-grid"><section class="ref-card ref-blue"><h3>분석</h3><ol class="ref-review-items"><li><b>1</b><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div><strong>예상과 실제 비교</strong></li><li><b>2</b><div class="ref-art"><img src="../../assets/images/overview-gear.png" alt=""></div><strong>오류 원인 분석·수정</strong></li></ol></section><section class="ref-card ref-green"><h3>비교</h3><ol class="ref-review-items"><li><b>3</b><div class="ref-art"><img src="../../assets/images/training-pdf-compare-code.png" alt=""></div><strong>같은 기능의 코드 비교</strong></li></ol></section><section class="ref-card ref-purple"><h3>개선</h3><ol class="ref-review-items"><li><b>4</b><div class="ref-art"><img src="../../assets/images/training-pdf-optimization.png" alt=""></div><strong><span class="read-unit">코드 효율화</span> <span class="read-unit">또는 기능 확장</span></strong></li><li><b>5</b><div class="ref-art"><img src="../../assets/images/overview-goal.png" alt=""></div><strong>동일 조건 재검증</strong></li></ol></section></div><div class="ref-case-band"><b>개선 활동</b><span>빙글빙글 허수아비의 거리 기준과 출력 동작을 바탕으로 <mark>동일한 조건에서 수정 전후를 비교</mark>한다.</span></div><aside class="demo-links" aria-label="기존 웹교재 시연"><a href="./lessons.html?session=10">10차시 코드 분석·개선 설계 ↗</a><a href="./lessons.html?session=11">11차시 수정 전후 검증 ↗</a><a href="./slides.html?page=18" target="_blank" rel="noopener">프로젝트 평가 안내 ↗</a><a href="../../assets/images/scarecrow-improvement-worksheet.png" target="_blank" rel="noopener">개선 활동지 ↗</a></aside><p class="key ref-key">개선 결과뿐 아니라 <mark>개선의 근거</mark>를 설명하도록 한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-life" hidden aria-label="새로운 생활 속 문제에 도전하기"><div class="training-heading"><h2 class="training-title" data-title-icon="bulb"><span><strong>새로운 생활 속 문제에</strong> 도전하기</span></h2></div><p class="ref-intro">학생 주도 후속 모둠 프로젝트</p><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>① 문제 발견</h3><div class="ref-art"><img src="../../assets/images/theme-discover.png" alt=""></div><p class="ref-example">생활 속 해결할 문제 찾기</p></li><li class="ref-card ref-green"><h3>② 장치와 알고리즘 선택</h3><div class="ref-art"><img src="../../assets/images/training-pdf-algorithm.png" alt=""></div><p class="ref-example">문제에 필요한 장치와 해결 방법 선택</p></li><li class="ref-card ref-orange"><h3>③ 시스템 설계·구현</h3><div class="ref-art"><img src="../../assets/images/training-pdf-implementation.png" alt=""></div><p class="ref-example">배운 지식과 기능을 연결하여 구현</p></li><li class="ref-card ref-purple"><h3>④ 검증·개선·공유</h3><div class="ref-art"><img src="../../assets/images/overview-step-6.png" alt=""></div><p class="ref-example">실행 결과 검증 및 개선·공유</p></li></ol><div class="ref-case-band"><b>학생 주도</b><span>문제에 맞게 장치를 선택한다. <mark>장치의 종류와 개수는 모둠이 결정</mark>한다.</span></div><aside class="demo-links" aria-label="기존 웹교재 시연"><a href="./slides.html?page=23" target="_blank" rel="noopener">중간 과제 설계 안내 ↗</a></aside><p class="key ref-key">11차시 이후 별도 시수로 운영한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-case ref-assess" hidden aria-label="문제 해결 과정이 평가로 이어지는 수업"><div class="training-heading"><h2 class="training-title" data-title-icon="checklist"><span>문제 해결 과정이 <strong>평가로 이어지는</strong> 수업</span></h2></div><p class="ref-intro">문제 해결 과정에서 나타나는 <strong>지식의 활용과 성장</strong>을 평가합니다.</p><ol class="ref-cards"><li class="ref-card ref-blue"><h3>형성평가</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div><p class="ref-example">이해 수준과 문제 해결 과정 확인 및 피드백</p></li><li class="ref-card ref-yellow"><h3>중간 과제</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div><p class="ref-example">지식 활용 및 코드 연결·조합·변형 평가</p></li><li class="ref-card ref-teal"><h3>후속 모둠 프로젝트</h3><div class="ref-art"><img src="../../assets/images/overview-step-6.png" alt=""></div><p class="ref-example">문제 정의·설계·구현·검증·개선의 종합 평가</p></li></ol><p class="key ref-key">중간 과제의 수행평가 실시 여부는 <mark>성취기준과 학교 평가계획</mark>에 따라 선택한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-ai" hidden aria-label="교사 주도 AI·디지털 활용"><div class="training-heading"><h2 class="training-title" data-title-icon="ai"><span>교사 주도 <strong>AI·디지털 활용</strong></span></h2></div><div class="ref-ai-track"><h3>교사<small>수업자료 개발</small></h3><ol class="ref-cards"><li class="ref-card ref-blue"><h3>장치 원리 시각화</h3><div class="ref-art"><img src="../../assets/images/overview-chip.png" alt=""></div></li><li class="ref-card ref-blue"><h3>탐구 질문과 단계별 자료 제작</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div></li><li class="ref-card ref-blue"><h3>학생 산출물의 신속한 시각화·반영</h3><div class="ref-art"><img src="../../assets/images/overview-laptop.png" alt=""></div></li><li class="ref-card ref-blue"><h3>자료 검토 및 보완</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div></li></ol></div><div class="ref-ai-track"><h3>학생<small>학습 지원</small></h3><ol class="ref-cards"><li class="ref-card ref-green"><h3>이전 개념과 코드 복습</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-book"/></svg></div></li><li class="ref-card ref-green"><h3>해결 방법 탐색</h3><div class="ref-art"><img src="../../assets/images/theme-ideas.png" alt=""></div></li><li class="ref-card ref-green"><h3>실행 결과 확인 및 개선</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div></li></ol></div><p class="key ref-key">AI·디지털 도구는 학생의 사고를 대신하는 것이 아니라 <mark>문제 해결을 지원하는 수단</mark>이다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-summary" hidden aria-label="개별 장치의 탐구에서 창의적 문제 해결까지"><div class="training-heading"><h2 class="training-title" data-title-icon="growth"><span>개별 장치의 탐구에서 <strong>창의적 문제 해결까지</strong></span></h2></div><p class="ref-intro">교과서 기본 실습을 도움닫기로 삼아 <strong>문제 해결의 범위를 단계적으로 확장</strong>합니다.</p><div class="ref-summary-flow"><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>교과서 기본 실습</h3><div class="ref-art"><img src="../../assets/images/overview-chip.png" alt=""></div><p class="ref-example">도움닫기</p></li><li class="ref-card ref-green"><h3>응용 과제</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div><p class="ref-example">지식 확장</p></li><li class="ref-card ref-yellow"><h3>연결·조합 과제</h3><div class="ref-art"><img src="../../assets/images/overview-step-4.png" alt=""></div><p class="ref-example">문제 해결 범위 확장</p></li><li class="ref-card ref-purple"><h3>복합 시스템 구현·개선</h3><div class="ref-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div><p class="ref-example">복합 문제 해결</p></li><li class="ref-card ref-teal"><h3>새로운 생활 문제 해결</h3><div class="ref-art"><img src="../../assets/images/topics-plant.png" alt=""></div><p class="ref-example">지식의 전이</p></li></ol><div class="ref-summary-middle"><span>중간 과제</span></div></div><p class="key ref-key">배운 지식과 기능을 연결·조합·변형하는 과정에서 <mark>컴퓨팅 사고력</mark>을 기른다.</p><p class="ref-next-part">2부. 수업 설계 실습 — 직접 중간 과제를 설계해 봅시다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-workshop" hidden aria-label="2부. 수업 설계 실습"><div class="training-heading"><h2 class="training-title" data-title-icon="compass"><span>2부. <strong>수업 설계 실습</strong></span></h2></div><p class="ref-intro">모둠별로 교과서 기본 실습과 프로젝트를 연결하는 <strong>중간 과제</strong>를 설계합니다.</p><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>모둠 활동 안내</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-share"/></svg></div><p class="ref-example"><b class="ref-minutes">5분</b></p></li><li class="ref-card ref-green"><h3>교과서 분석</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-book"/></svg></div><p class="ref-example"><b class="ref-minutes">10분</b></p></li><li class="ref-card ref-yellow"><h3>중간 과제 설계</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div><p class="ref-example"><b class="ref-minutes">25분</b></p></li><li class="ref-card ref-purple"><h3>결과 공유</h3><div class="ref-art"><img src="../../assets/images/overview-step-6.png" alt=""></div><p class="ref-example"><b class="ref-minutes">15분</b></p></li><li class="ref-card ref-blue"><h3>마무리</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div><p class="ref-example"><b class="ref-minutes">5분</b></p></li></ol><p class="key ref-key">총 60분 · 모둠별 중간 과제 설계 및 공유</p></section>
+<section class="slide lesson diagram-slide training-reference ref-textbook" hidden aria-label="교과서에서 수업의 연결점 찾기"><div class="training-heading"><h2 class="training-title" data-title-icon="book"><span>교과서에서 <strong>수업의 연결점</strong> 찾기</span></h2></div><p class="ref-intro">모둠별 교과서 분석</p><ol class="ref-cards ref-arrows"><li class="ref-card ref-blue"><h3>① 개별 장치 기본 실습</h3><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-book"/></svg></div><p class="ref-example">기본 실습에서 배우는 지식과 기능 살펴보기</p></li><li class="ref-card ref-purple"><h3>② 복합 프로젝트</h3><div class="ref-art"><img src="../../assets/images/scarecrow-project.png" alt=""></div><p class="ref-example">프로젝트에 필요한 지식과 기능 분석</p></li><li class="ref-card ref-yellow"><h3>③ 중간 학습 경험</h3><div class="ref-art"><img src="../../assets/images/overview-step-4.png" alt=""></div><p class="ref-example">기본 실습과 프로젝트 사이에 필요한 학습 경험 찾기</p></li></ol><p class="key ref-key">학생들이 복합 프로젝트를 스스로 해결하려면 <mark>어떤 경험이 필요할까?</mark></p></section>
+<section class="slide lesson diagram-slide training-reference ref-design" hidden aria-label="중간 과제 설계하기"><div class="training-heading"><h2 class="training-title" data-title-icon="puzzle"><span><strong>중간 과제</strong> 설계하기</span></h2></div><p class="ref-intro">모둠별로 중간 과제 하나를 설계해 봅시다.</p><ol class="ref-cards ref-design-grid"><li class="ref-card ref-blue"><div class="ref-art"><img src="../../assets/images/theme-discover.png" alt=""></div><h3><b>1</b>과제명 및 문제 상황</h3></li><li class="ref-card ref-green"><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-book"/></svg></div><h3><b>2</b><span>활용할 <span class="read-unit">기존 지식과 기능</span></span></h3></li><li class="ref-card ref-orange"><div class="ref-art"><img src="../../assets/images/theme-ideas.png" alt=""></div><h3><b>3</b>학생이 탐구할 내용</h3></li><li class="ref-card ref-purple"><div class="ref-art"><img src="../../assets/images/overview-step-4.png" alt=""></div><h3><b>4</b>연결·조합·변형할 코드</h3></li><li class="ref-card ref-blue"><div class="ref-art"><img src="../../assets/images/team-help.png" alt=""></div><h3><b>5</b><span><span class="read-unit">교사의 핵심 발문</span> <span class="read-unit">및 지원 방법</span></span></h3></li><li class="ref-card ref-green"><div class="ref-art"><svg class="body-pictogram" viewBox="0 0 64 64" aria-hidden="true"><use href="#body-checklist"/></svg></div><h3><b>6</b>평가 및 피드백 요소</h3></li></ol><p class="key ref-key">새로운 기능을 많이 가르치는 과제보다 <mark>배운 지식을 활용할 수 있는 과제</mark>를 설계한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-sharing" hidden aria-label="수업 아이디어 공유하기"><div class="training-heading"><h2 class="training-title" data-title-icon="share"><span><strong>수업 아이디어</strong> 공유하기</span></h2></div><p class="ref-intro">모둠별 발표 및 피드백</p><ol class="ref-cards"><li class="ref-card ref-blue"><h3>어떤 중간 과제를 설계했는가?</h3><div class="ref-art"><img src="../../assets/images/overview-step-3.png" alt=""></div></li><li class="ref-card ref-green"><h3>기존 학습과 어떻게 연결되는가?</h3><div class="ref-art"><img src="../../assets/images/overview-step-4.png" alt=""></div></li><li class="ref-card ref-purple"><h3><span class="read-unit">학생의 문제 해결 경험을</span> <span class="read-unit">어떻게 확장하는가?</span></h3><div class="ref-art"><img src="../../assets/images/overview-goal.png" alt=""></div></li></ol><p class="key ref-key">다른 모둠의 아이디어를 자신의 수업에 적용할 가능성도 함께 탐색한다.</p></section>
+<section class="slide lesson diagram-slide training-reference ref-closing" hidden aria-label="마무리"><div class="training-heading"><h2 class="training-title" data-title-icon="growth"><span>개별 장치의 탐구에서 <strong>창의적 문제 해결까지</strong></span></h2></div><div class="ref-closing-body"><img src="../../assets/images/teacher-character-left.png" alt="연수 교사 캐릭터"><div><p>배운 지식을 연결하고,</p><p><mark>문제 해결의 범위를 넓히고,</mark></p><p>새로운 문제에 스스로 도전하는 수업</p></div><img src="../../assets/images/scarecrow-project.png" alt="빙글빙글 허수아비 프로젝트"></div></section>
+
+</div></div></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="body-book"><circle cx="32" cy="32" r="29" fill="#d7efff"/><path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2zm0 0v14" transform="translate(10 10) scale(1.83)" fill="none" stroke="#0a579c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="body-checklist"><circle cx="32" cy="32" r="29" fill="#d5f5ee"/><path d="M8 5H5v16h14V5h-3m-8 1V3h8v3zM8 11l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3" transform="translate(10 10) scale(1.83)" fill="none" stroke="#087568" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="body-share"><circle cx="32" cy="32" r="29" fill="#eae3ff"/><path d="M8 11l8-4m-8 6 8 4M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13-6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" transform="translate(10 10) scale(1.83)" fill="none" stroke="#603db4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </defs>
+  </svg>
+</body></html>

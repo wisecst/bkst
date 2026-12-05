@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모둠 활동과 실습자료 | 12월 11일 피지컬 컴퓨팅 연수</title>
+<link rel="stylesheet" href="./activities.css?v=1"><script defer src="./activities.js?v=1"></script></head>
+<body>
+<main class="activity-page">
+<header class="activity-top">
+<a href="./index.html" data-home>⌂ 연수 홈</a>
+<span>12월 11일 · 피지컬 컴퓨팅 연수</span>
+</header>
+<nav aria-label="활동 메뉴" class="tabs">
+<a href="#icebreaker">01 아이스브레이킹</a>
+<a href="#practice">04 2부 실습자료 공유</a>
+</nav>
+<section id="icebreaker" class="pane ice">
+<header class="hero"><p class="eyebrow">4인 1모둠 · 5분</p><h1 tabindex="-1">네 명의 소개, 한 줄의 기대</h1><p>개인 소개는 모둠 안에서, 공유는 모둠당 한 글이면 충분해요.</p></header>
+<ol class="steps">
+<li><span class="time">2분</span><h2>각자 준비하기</h2><p>나를 표현하는 세 단어와 오늘 얻고 싶은 수업 아이디어 한 가지를 적어요. 원하면 AI로 소개 이미지를 만들어도 돼요.</p></li>
+<li><span class="time">2분</span><h2>네 명 모두 소개하기</h2><p>한 사람씩 30초. 서로의 이야기에서 겹치는 기대나 함께 이야기해 보고 싶은 주제를 하나 골라요.</p></li>
+<li><span class="time">1분</span><h2>모둠 기대 한 줄 적기</h2><p>모둠 번호와 기대 한 줄만 대표가 정리해요. 2부 실습 결과에도 같은 모둠 번호를 사용해요.</p></li>
+</ol>
+<details class="card"><summary>선택 활동: AI 소개 이미지 프롬프트</summary>
+<p id="image-prompt">나를 표현하는 세 단어는 [키워드 1], [키워드 2], [키워드 3]이야. 오늘 연수에서 [얻고 싶은 것]을 배우고 싶어. 얼굴 사진이나 실명 없이, 내 특징과 기대가 드러나는 그림 중심의 소개 카드로 그려줘.</p>
+<button class="button secondary" type="button" data-copy="image-prompt">프롬프트 복사</button>
+</details>
+<div class="card"><h2>모둠 대표용 · 공유 글</h2><label for="ice-text">예시를 모둠 이야기로 바꿔 보세요.</label>
+<textarea id="ice-text" rows="3">[3모둠] 오늘 우리가 얻고 싶은 것
+학생들이 기본 실습을 자기 프로젝트에 연결하도록 돕는 질문을 찾고 싶어요.</textarea>
+<div class="actions"><button class="button" type="button" data-copy="ice-text">한 줄 복사</button><button class="button secondary" type="button" data-save="ice-text" data-filename="모둠-아이스브레이킹.txt">텍스트 저장</button></div>
+<p class="note" data-padlet-status>이 화면은 글 준비용입니다. 실제 게시용 패들렛은 아직 연결되지 않았어요.</p></div>
+</section>
+<section id="practice" class="pane practice">
+<header class="hero"><p class="eyebrow">2부 · 4인 모둠 실습</p><h1 tabindex="-1">중간 과제 설계와 결과 공유</h1><p>교과서의 기본 실습에서 배운 기능을 복합 프로젝트로 이어주는 중간 과제를 하나 만듭니다.</p></header>
+<div class="card"><h2>① 실습 자료 열기</h2><div class="actions links"><a class="button" href="./slides.html?page=21" target="_top">2부 실습 슬라이드</a><a class="button secondary" href="./slides.html?page=23" target="_top">중간 과제 설계 기준</a><a class="button secondary" href="./lessons.html" target="_top">11차시 수업자료</a></div><p class="note">모둠 안내 5분 → 교과서 분석 10분 → 중간 과제 설계 25분 → 결과 공유 15분 → 마무리 5분</p></div>
+<div class="card"><h2>② 설계 활동지 작성하기</h2><label for="practice-text">모둠 번호와 여섯 가지 설계 항목을 채워요. 학생의 실명이나 사진은 넣지 않아요.</label>
+<textarea id="practice-text" rows="9">[○모둠] 과제 이름
+1. 문제 상황:
+2. 활용할 기존 지식과 기능:
+3. 학생이 탐구할 내용:
+4. 연결·조합·변형할 코드:
+5. 교사의 핵심 발문과 지원:
+6. 평가 및 피드백:
+첨부: 결과 화면 캡처 1장 또는 실행 링크(있을 때)</textarea>
+<div class="actions"><button class="button" type="button" data-copy="practice-text">활동지 복사</button><button class="button secondary" type="button" data-save="practice-text" data-filename="중간과제-모둠활동지.txt">활동지 저장</button></div></div>
+<div class="card"><h2>③ 모둠당 한 글로 공유하기</h2><p>같은 모둠 번호를 사용해 <strong>과제 이름, 어떤 기본 실습과 연결했는지, 학생이 무슨 판단을 하게 되는지</strong>를 발표해요.</p><p class="note" data-padlet-status>이 화면은 글 준비용입니다. 실제 게시용 패들렛은 아직 연결되지 않았어요.</p></div>
+</section>
+<p id="activity-status" class="sr-only" role="status" aria-live="polite"></p>
+</main></body></html>
