@@ -1,0 +1,109 @@
+{
+  "assetTarget": "phycom",
+  "publishedBase": "../../middle/phyCom/",
+  "stage": "common/stage.html",
+  "modules": {
+    "project-activities": {
+      "entry": "projects/activities/index.html"
+    },
+    "potentiometer": {
+      "entry": "potentiometer/index.html"
+    },
+    "servo-motor": {
+      "entry": "servo-motor/index.html"
+    },
+    "buzzer": {
+      "entry": "buzzer/index.html"
+    },
+    "dial-direction-sign": {
+      "entry": "projects/dial-direction-sign/index.html"
+    },
+    "distance-alarm": {
+      "entry": "projects/distance-alarm/index.html"
+    },
+    "scarecrow": {
+      "entry": "projects/scarecrow/index.html"
+    },
+    "ultrasonic": {
+      "entry": "ultrasonic/index.html"
+    }
+  },
+  "sessions": {
+    "1": {
+      "module": "potentiometer",
+      "firstPage": "#concept",
+      "lastPage": "#volume"
+    },
+    "2": {
+      "module": "potentiometer",
+      "firstPage": "#moonGuide",
+      "lastPage": "#moonCode"
+    },
+    "3": {
+      "module": "servo-motor",
+      "firstPage": ".motor-concept",
+      "lastPage": ".servo-page5"
+    },
+    "4": {
+      "module": "dial-direction-sign",
+      "firstPage": "#intro",
+      "lastPage": "#solve"
+    },
+    "5": {
+      "module": "ultrasonic",
+      "firstPage": "#concept",
+      "lastPage": "#lamp"
+    },
+    "6": {
+      "module": "buzzer",
+      "firstPage": "[data-page=\"0\"]",
+      "lastPage": "#scoreActivityPage"
+    },
+    "7": {
+      "module": "distance-alarm",
+      "firstPage": "#intro",
+      "lastPage": "#solve"
+    },
+    "8": {
+      "module": "scarecrow",
+      "firstPage": "#intro",
+      "lastPage": "#solve"
+    },
+    "9": {
+      "module": "scarecrow",
+      "firstPage": "#verify",
+      "lastPage": "#verifyDial"
+    },
+    "10": {
+      "module": "scarecrow",
+      "firstPage": "#analysis",
+      "lastPage": "#analysis"
+    },
+    "11": {
+      "module": "scarecrow",
+      "firstPage": "#analysis",
+      "lastPage": "#improve",
+      "seekImprovement": 3
+    },
+    "project-activities": {
+      "module": "project-activities",
+      "firstPage": "#overview",
+      "lastPage": "#status"
+    },
+    "buzzer-application": {
+      "module": "buzzer",
+      "firstPage": "#canonPage",
+      "lastPage": "#studentWorkPage"
+    },
+    "buzzer-basic": {
+      "module": "buzzer",
+      "firstPage": "[data-page=\"0\"]",
+      "lastPage": "#birthdayPage"
+    },
+    "project-grouping": {
+      "module": "project-activities",
+      "firstPage": "#grouping",
+      "lastPage": "#status"
+    }
+  }
+}

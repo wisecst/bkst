@@ -1,0 +1,80 @@
+:root{font:16px/1.55 system-ui,sans-serif;color:#183253;background:#f3f7fc}*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:24px 20px 52px}.back{color:#1d5d92;font-weight:750}.hero{margin:13px 0 15px;padding:24px;color:#fff;background:#173b63;border-radius:18px;border-bottom:5px solid #27a998}.hero h1{line-height:1.15;font-size:clamp(27px,4vw,43px);margin:5px 0 10px}.hero p{margin:0;color:#e4f0fe}.hero #group-type{color:#a6f0e3;font-weight:750}.card{margin:14px 0;background:white;border:1px solid #cddbec;border-radius:14px;padding:18px}.notice{padding:10px 13px;background:#fff6df;color:#674414;border:1px solid #e7c983;border-radius:11px}.assignment,.buttons,.section-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.assignment{justify-content:space-between}.section-title span{background:#d9f3ef;color:#145751;border-radius:50%;width:31px;height:31px;display:grid;place-items:center;font-weight:800}h2,.assignment p{margin:0}h2{font-size:clamp(20px,2.8vw,25px)}.hint{color:#435b74;margin:.3em 0 .7em}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.full{grid-column:1/-1}label{display:grid;gap:4px;font-weight:650}textarea,input,button{font:inherit}textarea{width:100%;padding:8px;border:1px solid #9db2c9;border-radius:8px;min-width:0;resize:vertical;color:#183253;background:#fff}.button,button{display:inline-block;text-decoration:none;color:#173d69;background:#eff5fd;border:1px solid #a9bfd8;cursor:pointer;border-radius:9px;padding:.48rem .72rem;font-weight:700}.primary{background:#15554d;border-color:#15554d;color:white}.finish{border-color:#8abdb3}.drop{border:2px dashed #9aafc9;margin:12px 0 8px;padding:12px;border-radius:9px;background:#f5f8ff}.drop:focus,:focus-visible{outline:2px solid #165fb2;outline-offset:2px}.file{display:flex;align-items:center;flex-wrap:wrap}.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;list-style:none;margin:0;padding:0}.media li{border:1px solid #cddbec;padding:8px;border-radius:9px;overflow-wrap:anywhere}.media img,.media video{max-width:100%;max-height:170px;display:block;object-fit:contain}.media p{margin:3px 0}[hidden]{display:none!important}@media(max-width:620px){main{padding:15px 12px}.fields{grid-template-columns:1fr}.card{padding:14px}}
+
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.review-layout>div{min-width:0;padding:13px;border:1px solid #dce7f4;border-radius:12px;background:#f9fbfe}
+.review-layout h3{margin:0 0 10px;font-size:17px}
+.review-layout .fields{grid-template-columns:minmax(0,1fr)}
+.review-layout input[type=file]{max-width:100%;min-width:0}
+@media(max-width:640px){.review-layout{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+.record-copy-field{display:grid;gap:4px;min-width:0;align-content:start}
+.record-field-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.copy-field,.copy-section{font-size:.8rem;padding:3px 9px;font-weight:750;white-space:nowrap}
+.copy-section{margin-left:auto}
+.field-copy-feedback,.section-copy-feedback{color:#235b45;font-size:.75rem}
+
+
+.workspace-active{overflow:hidden}
+.workspace-active main{max-width:none;width:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0}
+.workspace-active .hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:6px 12px;border:0;border-radius:0}
+.hero .back{color:#c7f0ff}
+.workspace-active .workspace-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;min-width:0}
+.workspace-active .hero h1{margin:0;font-size:20px;white-space:nowrap}
+.workspace-active .hero #group-type{font-size:.8rem;white-space:nowrap}
+.workspace-active .hero .workspace-heading p:not(#group-type){display:none}
+.workshop-tabs{display:flex;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;gap:4px;margin:0;padding:3px;background:#102d4d;border:1px solid #496b90;border-radius:9px}
+.workshop-tabs button{flex:none;padding:5px 10px;background:transparent;border-color:transparent;color:#e5f1ff;font-size:.92rem;font-weight:800;white-space:nowrap}
+.workshop-tabs button[aria-selected=true]{background:#fff;border-color:#fff;color:#173b63}
+.workspace-active #book{height:100%;min-height:0;overflow:hidden}
+#record-panel{height:100%;overflow:auto;padding:10px 16px 24px}
+#record-panel .card{margin:10px 0}
+#lab-panel{height:100%;padding:0}
+#lab-panel iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+#record-panel[hidden],#lab-panel[hidden]{display:none}
+@media(min-width:1040px){
+ #record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+ #record>.card:nth-child(3){grid-column:1/-1}
+}
+@media(max-width:640px){
+ .workspace-active .hero{flex-wrap:wrap;padding:5px 7px;gap:4px}
+ .workspace-active .workspace-heading{gap:2px 6px}
+ .workspace-active .hero h1{font-size:15px}
+ .workspace-active .hero #group-type{display:none}
+ .workspace-active .hero .back{font-size:11px}
+ .workshop-tabs{width:100%}.workshop-tabs button{padding:4px 6px;font-size:.76rem}
+ #record-panel{padding:8px 9px 20px}
+}
+
+.record-field-number{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5eefb;color:#1b4d7d;font-size:.78rem;font-weight:850;flex:none}
+@media(max-width:1160px){.workspace-active .hero #group-type{display:none}.workspace-active .workspace-heading{column-gap:7px}.workspace-active .hero h1{font-size:18px}.workshop-tabs button{padding-inline:8px}}
+@media(max-width:640px){.workspace-active .hero h1{font-size:15px}}
+
+.workspace-active .workspace-heading .group-slides-top{align-self:center;padding:.29rem .57rem;border-radius:8px;border-color:#a7dacf;background:#e5f7f2;color:#164d49;font-size:.82rem;line-height:1.25;white-space:nowrap}
+.workspace-active .workspace-heading .group-slides-top:hover{background:#fff}
+.workspace-active .workspace-heading .group-slides-top:focus-visible{outline-color:#b9ffeb}
+@media(max-width:640px){.workspace-active .workspace-heading .group-slides-top{padding:.22rem .42rem;font-size:.73rem}}
+
+.record-prompt-area{min-width:0;padding:.72rem;background:#f2f7fd;border:1px solid #b9cfe6;border-radius:11px}
+.record-prompt-area h3{margin:0;color:#173b63;font-size:1.03rem}
+.record-prompt-area .hint{font-size:.9rem}
+.record-prompt-example{display:grid;gap:2px;margin:0 0 .65rem;padding:.55rem .66rem;border:1px solid #b5ddd2;border-radius:8px;background:#eaf8f4;color:#174b47;font-size:.86rem;word-break:keep-all}
+.record-prompt-step{min-width:0;margin:.5rem 0 0;padding:.48rem;border:1px solid #c9dbee;border-radius:9px;background:#fff}
+.record-prompt-step legend{padding:0 .3rem;font-size:.88rem;font-weight:800;color:#225480}
+.record-prompt-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+.record-prompt-fields label{font-size:.85rem;overflow-wrap:anywhere}
+.record-prompt-fields .record-field-heading{align-items:center}
+.record-prompt-fields .copy-field{font-size:.72rem;padding:2px 5px}
+@media(max-width:620px){.record-prompt-fields{grid-template-columns:1fr}}
+
+/* Code and teaching moves use the same left/right arrangement as the examples. */
+.record-prompt-step .record-prompt-fields{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:.75rem;align-items:start}
+.record-prompt-code,.record-prompt-dialogue{display:grid;gap:.55rem;min-width:0;align-content:start}
+.record-code-image{display:grid;gap:.4rem;padding:.55rem;border:1px dashed #8bb0db;border-radius:9px;color:#193c63;background:#f4f8ff}
+.record-code-image:focus{outline:2px solid #2468a7;outline-offset:2px}
+.record-capture-hint{margin:0;font-size:.75rem;color:#486482}
+.record-code-image img{display:block;max-width:100%;max-height:13rem;width:auto;height:auto;object-fit:contain;border:1px solid #c7d9ed;border-radius:6px;background:#fff}
+.record-capture-insert,.record-capture-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.record-code-image [hidden]{display:none!important}
+.record-code-image small{font-size:.72rem}
+.record-code-image small:empty{display:none}
+@media(max-width:680px){.record-prompt-step .record-prompt-fields{grid-template-columns:minmax(0,1fr)}}

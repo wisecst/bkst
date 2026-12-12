@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 캐릭터 갤러리</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#172f53;font:16px/1.55 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:clamp(16px,3vw,40px)}h1{margin:.15em 0}h2,h3,p{margin:.3em 0}header,form.panel,article{background:white;border:1px solid #d3ddec;border-radius:16px;padding:1rem}header{background:#ede9fb;margin-bottom:1rem}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));align-items:start;gap:.8rem;margin-top:.75rem}#gallery article{padding:.7rem .75rem;min-width:0}#gallery article h3{margin:0;overflow-wrap:anywhere}#gallery .meta{margin:.12rem 0 .28rem}#gallery .reply input{padding:.3rem .42rem}#gallery .reply button{padding:.3rem .5rem}#join>div{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem}label{display:block;font-weight:700}input,button{font:inherit;padding:.45rem .64rem;border-radius:.55rem;border:1px solid #8598b8;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:750}button[type=submit]{color:white;background:#493387;border-color:#493387}button:disabled{cursor:wait;opacity:.65}button:focus-visible,input:focus-visible{outline:3px solid #3777cc}button[aria-pressed=true]{color:#a11044;background:#fff0f5;border-color:#dd96b2}.preview{display:grid;place-items:center;width:100%;background:transparent;border:0;padding:0;margin:.35rem 0;cursor:zoom-in}.preview img{display:block;width:auto;height:auto;max-width:100%;max-height:270px;object-fit:contain;border-radius:.48rem}.meta{color:#49617f;font-size:.9em}.comments{margin:.55rem 0;padding-left:1.15rem;overflow-wrap:anywhere}.reply{display:flex;gap:.35rem}.reply input{width:100%;min-width:0}.reply button{flex:none}#status{min-height:1.55em;color:#57378c}dialog{border:0;border-radius:14px;max-width:95vw;max-height:94dvh}dialog::backdrop{background:#131f3bb0}dialog img{display:block;width:auto;max-width:100%;max-height:80dvh;margin:.5rem auto 0}small{display:block;color:#455775}[hidden]{display:none!important}
+
+#large{--poster-ratio:.8;box-sizing:content-box;width:min(calc(100vw - 22px),calc((100dvh - 62px) * var(--poster-ratio)));height:fit-content;max-width:none;max-height:calc(100dvh - 20px);margin:auto;padding:0;overflow:hidden;border:1px solid #acc4da;background:#fff}
+#large[open]{display:grid;grid-template-rows:40px auto}#large form{display:flex;justify-content:space-between;align-items:center;gap:.35rem;min-width:0;padding:0 .45rem}
+#large form strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#large img{display:block;width:100%;height:auto;margin:0}
+#host-tools{padding:.8rem 1rem;background:#eef8fa;border:1px solid #bddbdc;border-radius:16px}#host-tools p{margin:.45rem 0}
+.poster-tools{display:flex;justify-content:space-between;gap:.35rem}.poster-delete{border-color:#c89195;color:#8d2733;background:#fff4f5}.poster-tools .poster-delete{padding:.3rem .48rem;font-size:.83rem}#delete-all:focus-visible,.poster-delete:focus-visible{outline:3px solid #b93f4b}#pinned-posters{margin:.65rem 0;padding:.55rem .7rem;background:#e4edff;border:1px solid #9db4e8;border-radius:12px}#pinned-posters h2{margin:0;font-size:1.05rem;color:#253e79}.pinned-delete{display:block;margin:.3rem 0 0 auto;padding:.16rem .45rem;font-size:.78rem}#pinned-list{display:flex;gap:.55rem;list-style:none;margin:.35rem 0 0;padding:0 0 .3rem;overflow-x:auto}#pinned-list li{flex:0 0 clamp(98px,14vw,150px);min-width:0}.pinned-preview{display:grid;width:100%;gap:.12rem;padding:.28rem;text-align:left;overflow-wrap:anywhere;cursor:zoom-in}.pinned-preview img{width:100%;height:86px;object-fit:contain;background:#f7f5fc;border-radius:.35rem}.pinned-preview strong,.pinned-preview small{font-size:.83rem;line-height:1.24}
+</style><style>
+body.board-embedded{overflow:hidden;background:#f4f2fa}
+body.board-embedded main{display:flex;flex-direction:column;max-width:none;height:100dvh;padding:clamp(7px,1vw,14px);overflow:hidden}
+body.board-embedded main>header{display:none}
+body.board-embedded.board-instructor{overflow:visible}
+body.board-embedded.board-instructor main{height:auto;min-height:0;overflow:visible}
+body.board-embedded.board-instructor #gallery{flex:none;overflow:visible;overscroll-behavior:auto;scrollbar-gutter:auto;padding-inline:0}
+#join,#upload,#host-tools,#status,.board-role{flex:none}.board-role{display:flex;justify-content:flex-end;margin:0 0 .35rem}.board-role button{font-size:.85rem;padding:.27rem .55rem}.join-block{min-width:0}.join-block input{width:100%}.join-fields{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}.join-fields label{flex:1 1 9rem;max-width:17rem}.join-fields button{flex:none}
+body.board-embedded :is(#join,#upload,#host-tools){padding:.5rem .65rem}
+body.board-embedded :is(#upload,#host-tools) h2{font-size:1.06rem}
+#gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:.53rem;margin-top:.4rem;align-content:start}
+body.board-embedded #gallery{min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.05rem .35rem .25rem .04rem}
+#gallery article{padding:.52rem;border-radius:12px}#gallery article h3{font-size:1rem}#gallery .preview img{max-height:230px}#gallery .reply{flex-wrap:wrap}#gallery .reply input{flex:1;min-width:4.4rem}#gallery .reply button{font-size:.84rem}
+@media(max-width:1320px){#gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1080px){#gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:830px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:355px){#gallery{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><script>const boardParams=new URLSearchParams(location.search);if(boardParams.get("embedded")==="1")document.body.classList.add("board-embedded");if(boardParams.get("instructor")==="1")document.body.classList.add("board-instructor");</script><header><small>1부 아이스브레이킹</small><h1>AI 캐릭터 갤러리</h1><p>서로의 포스터를 보고 마음에 드는 작품에 하트와 댓글을 남겨 보세요.</p></header>
+<div class="board-role"><button type="button" id="board-role">강사 로그인</button></div><form class="panel" id="join"><h2 id="join-title">연수방 참여</h2><div class="join-fields"><label class="join-block" data-participant>소속<input name="school" maxlength="60" placeholder="예: ○○중학교" required></label><label class="join-block" data-participant>이름<input name="name" maxlength="40" required></label><label class="join-block" data-instructor hidden>강사 코드<input name="hostCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" disabled></label><button type="submit" disabled>참여하기</button></div><small id="join-help">참가 링크에서는 소속과 이름만 입력하면 돼요. 학생 개인정보나 개인 대화 캡처는 올리지 마세요.</small></form>
+<form class="panel" id="upload" hidden><h2>내 포스터 올리기</h2><label>포스터 이미지 <input type="file" name="image" required accept="image/png,image/jpeg,image/webp"></label><small>한 사람당 한 장. 이미지는 올릴 때 자동으로 줄어들어요.</small><button type="submit">이미지 올리기</button></form>
+<section id="host-tools" hidden aria-label="강사 전용 발표 추첨"><h2>발표자 추첨</h2><p>포스터를 올린 분 중 한 명을 뽑아요. 뽑은 분은 다음 추첨에서 제외해요.</p><button type="button" id="draw" disabled>발표자 한 명 뽑기</button> <button type="button" id="redraw">추첨 기록 초기화</button> <button type="button" id="delete-all" class="poster-delete" hidden>전체 삭제</button><p id="draw-result" role="status"></p></section><section id="pinned-posters" aria-labelledby="pinned-title" hidden><h2 id="pinned-title">뽑힌 발표자</h2><ol id="pinned-list"></ol></section><p id="status" role="status" aria-live="polite"></p><section id="gallery" aria-label="참가자 포스터" hidden></section>
+</main><script>
+(() => {
+ if(!document.body.classList.contains('board-embedded')||window.parent===window)return;
+ const main=document.querySelector('main'),wall=document.getElementById('gallery'),status=document.getElementById('status'),instructor=document.body.classList.contains('board-instructor');let tick,last=-1;
+ function size(){
+  tick=0;const css=getComputedStyle(main),m=main.getBoundingClientRect();
+  const pad=parseFloat(css.paddingBottom)||0;let height=status.getBoundingClientRect().bottom-m.top+pad+8;
+  if(!wall.hidden&&wall.children.length){
+   const g=wall.getBoundingClientRect(), h=Math.max(...Array.from(wall.children,el=>el.getBoundingClientRect().bottom-g.top+wall.scrollTop));
+   height=g.top-m.top+h+pad+10;
+  }
+  if(instructor)height=Math.ceil(m.height);
+  height=Math.ceil(height);if(Math.abs(height-last)>2){last=height;parent.postMessage({type:'bkst-ice-board-height',height,instructor},location.origin);}
+ }
+ function queue(){if(!tick)tick=requestAnimationFrame(size);}
+ new MutationObserver(queue).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','src']});
+ if(instructor&&window.ResizeObserver)new ResizeObserver(queue).observe(main);
+ main.addEventListener('load',queue,true);window.addEventListener('resize',queue);document.fonts?.ready.then(queue);queue();
+})();
+</script><dialog id="large" aria-labelledby="large-title"><form method="dialog"><strong id="large-title">포스터</strong><button autofocus>닫기</button></form><img alt="선택한 포스터"></dialog>
+<script src="./ice-board-supabase-v2.120.0.js"></script><script type="module" src="./ice-board.js?v=20261211-draw-order"></script></html>

@@ -1,0 +1,4 @@
+The unmodified entrybot1.svg and entrybot2.svg are the default Entrybot
+costumes shipped in the official EntryJS package (images/media/).
+Source: https://github.com/entrylabs/entryjs
+The bundled EntryJS package license is provided in LICENSE.txt.
