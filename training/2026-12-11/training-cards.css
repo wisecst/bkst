@@ -1,0 +1,128 @@
+.art-source { position: absolute; }
+
+.cards {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: .65cqw .85cqw;
+}
+
+.cards .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .85cqw;
+  min-width: 0;
+  min-height: var(--card-min-height, 0);
+  padding: 1.65cqw 2.15cqw;
+  border: .25cqw solid #fff;
+  border-radius: 2.2cqw;
+  background: linear-gradient(130deg, var(--light), var(--wash));
+  box-shadow: 0 .25cqw .48cqw #35609e24;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.icebreaker { --light: #fff6df; --wash: #ffedbf; --accent: #e5a20b; }
+.slides { --light: #eaf3ff; --wash: #cee2fa; --accent: #4d85df; }
+.lessons { --light: #f0f9e9; --wash: #def1db; --accent: #6a9e38; }
+.practice { --light: #f4efff; --wash: #e6e0fa; --accent: #7161c7; }
+
+.cards .card:is(:hover, [aria-current]) { border-color: var(--accent); }
+.cards .card:focus-visible { outline: 3px solid #1647b0; outline-offset: 2px; z-index: 2; }
+.card-heading, .description { position: relative; z-index: 1; }
+.card-heading { display: flex; align-items: center; gap: 1.05cqw; font: 400 max(var(--card-heading-min, 0px), 3.02cqw) / 1.15 Jua, sans-serif; }
+.number { background: var(--accent); color: white; padding: .22cqw .8cqw; border-radius: .9cqw; }
+.description { padding-left: 1.25cqw; font-size: max(var(--card-description-min, 0px), 1.48cqw); max-inline-size: var(--card-description-width, none); line-height: 1.32; font-weight: 450; }
+
+.card-art { position: absolute; width: 16.2cqw; right: 5.25cqw; bottom: 0; pointer-events: none; }
+.slides .card-art { width: 18.85cqw; right: 3.2cqw; bottom: 1.25cqw; }
+.lessons .card-art { width: 17cqw; right: 2.45cqw; bottom: .25cqw; }
+.practice .card-art { width: 16.65cqw; right: 1.75cqw; bottom: 0; }
+
+.arrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.35cqw;
+  aspect-ratio: 1;
+  right: 1.1cqw;
+  bottom: 1.05cqw;
+  border-radius: 50%;
+  background: #ffffffed;
+  box-shadow: 0 .14cqw .25cqw #25457126;
+}
+
+.arrow::after {
+  content: "";
+  width: .85cqw;
+  aspect-ratio: 1;
+  border: solid #1259ca;
+  border-width: .34cqw .34cqw 0 0;
+  border-radius: .12cqw;
+  transform: translateX(-12%) rotate(45deg);
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .cards { grid-template: auto / 1fr; gap: 2cqw; }
+  .cards .card { min-height: 25cqw; padding: 3cqw 4cqw; gap: 1.4cqw; border-width: 2px; border-radius: 4cqw; }
+  .card-heading { font-size: max(var(--card-heading-min, 0px), 5.7cqw); gap: 2cqw; }
+  .number { padding: .5cqw 1.6cqw; border-radius: 1.6cqw; }
+  .description { padding-left: 2cqw; font-size: max(var(--card-description-min, 0px), 3.1cqw); }
+  .card .card-art { width: 27cqw; right: 8cqw; bottom: .5cqw; }
+  .arrow { width: 6cqw; right: 2cqw; bottom: 2cqw; }
+  .arrow::after { width: 1.5cqw; border-width: .6cqw .6cqw 0 0; }
+}
+
+/* Shared reference cards and roadmap */
+:root{--training-connector-color:#475569;--training-arrow-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke='black' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--training-plus-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v16M4 12h16' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ref-blue{--ref-tone:#0865c8;--ref-wash:#e0f1ff;--ref-edge:#8ac9fa}
+.ref-green{--ref-tone:#17862c;--ref-wash:#e4f8e1;--ref-edge:#8ddc91}
+.ref-orange{--ref-tone:#e56708;--ref-wash:#fff0df;--ref-edge:#ffc187}
+.ref-yellow{--ref-tone:#a67600;--ref-wash:#fff3c2;--ref-edge:#eac33b}
+.ref-purple{--ref-tone:#7134ae;--ref-wash:#f0e5ff;--ref-edge:#c4a0eb}
+.ref-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.65em;list-style:none;padding:0;margin:0;width:100%;min-height:0;flex:1}
+.ref-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:0;background:var(--ref-wash);border:2px solid var(--ref-edge);border-radius:.8em;text-align:center;padding:.35em;gap:.25em;word-break:keep-all;color:#14223f}
+.ref-card h3{margin:0;background:var(--ref-tone);color:white;border-radius:.65em;padding:.28em .2em;font-size:1.25em;line-height:1.15;font-weight:850}
+.ref-card p{margin:0;font-size:.98em;font-weight:750;line-height:1.3}
+.ref-art{display:flex;align-items:center;justify-content:center;gap:.2em;flex:1;min-height:0;min-width:0;contain:size}
+.ref-art :is(img,svg){display:block;flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:contain}
+.ref-card .ref-example{background:#ffffffb8;border-radius:.5em;padding:.3em;font-size:.88em}
+.ref-arrows>.ref-card+.ref-card::before{content:"";position:absolute;right:calc(100% + .025em);top:50%;width:.86em;height:.86em;transform:translateY(-50%);background:var(--training-connector-color);mask:var(--training-arrow-mask) center/contain no-repeat;pointer-events:none;z-index:2}
+.ref-legend{display:flex;align-items:center;justify-content:space-between;gap:.3em;font-size:.76em;font-weight:800;width:100%}
+.ref-legend span{background:var(--ref-wash);color:var(--ref-tone);border:1px solid var(--ref-edge);border-radius:.5em;padding:.25em .4em;flex:1;text-align:center}
+.ref-roadmap-body{display:grid;grid-template-columns:minmax(0,2.75fr) 1.2em minmax(0,1.65fr);gap:.25em;width:100%;flex:1;min-height:0}
+.ref-lanes{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:.45em;min-height:0}
+.ref-lane{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.25em;border:2px solid #8ac9fa;border-radius:.75em;padding:.25em;min-height:0}
+.ref-lane>h3{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.3em;background:#0865c8;color:#fff;border-radius:.5em;font-size:.9em;line-height:1.25;word-break:keep-all}
+.ref-lane:nth-child(2){border-color:#8ddc91}
+.ref-lane:nth-child(2)>h3{background:#17862c}
+.ref-lane>h3 small{font-size:.75em}
+.ref-roadmap .ref-cards{gap:.72em}
+.ref-roadmap .ref-lane:first-child .ref-cards{grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.48fr)}
+.ref-roadmap .ref-lane:nth-child(2) .ref-cards{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.15fr)}
+.ref-roadmap .ref-lane:first-child .ref-card:last-child strong{white-space:nowrap}
+.ref-roadmap .ref-card{padding:.18em;gap:.12em}
+.ref-roadmap .ref-card h3{font-size:.9em}
+.ref-roadmap .ref-card small{font-size:.64em;font-weight:800;color:var(--ref-tone)}
+.ref-roadmap .ref-card strong,.ref-roadmap .ref-card p{font-size:.84em;line-height:1.2}
+.ref-roadmap .ref-arrows>.ref-card+.ref-card::before{right:calc(100% + .04em);width:.86em;height:.86em}
+.ref-roadmap .ref-lane:first-child .ref-card:nth-child(3)::before,.ref-roadmap .ref-lane:nth-child(2) .ref-card:nth-child(2)::before{mask-image:var(--training-plus-mask)}
+
+.ref-merge svg{width:100%;height:100%}
+.ref-projects .ref-card h3{font-size:.95em}
+.ref-projects .ref-card p{font-size:.95em}
+
+.ref-roadmap .roadmap-basic-applied{background:linear-gradient(90deg,#eaf4ff,#e9f8ee)}
+.ref-roadmap .roadmap-basic-applied small .ref-blue{color:var(--ref-tone)}
+.ref-roadmap .ref-lane .ref-yellow .ref-art img{transform:scale(1.25);transform-origin:center bottom}
+.ref-roadmap .ref-lane .ref-yellow :is(strong,small,h3){position:relative;z-index:1}
+.ref-roadmap .roadmap-buzzer-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.1em}
+.ref-roadmap .roadmap-buzzer-flow img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-roadmap .roadmap-code-flow{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;align-items:center;gap:.08em;width:100%}
+.ref-roadmap .roadmap-code-flow img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ref-roadmap .roadmap-code-flow .ref-symbol,.ref-roadmap .roadmap-buzzer-flow .ref-symbol{font-size:1.25em;line-height:1;color:#475569;font-weight:900}
