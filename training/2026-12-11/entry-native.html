@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>엔트리 블록 실습실</title>
+<link rel="stylesheet" href="https://playentry.org/lib/entry-js/dist/entry.css">
+<link rel="stylesheet" href="https://playentry.org/lib/entry-tool/dist/entry-tool.css">
+<style>html,body{margin:0;width:100%;height:100%;font:16px system-ui,sans-serif}#workshop-bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:.6rem 1rem;background:#12386a;color:white}#workshop-bar a{color:white}#workshop-bar button,#workshop-bar select,#records button{font:inherit;color:#12386a;border:1px solid #bcd5f2;background:#f7fbff;border-radius:6px;padding:.32rem .6rem}#workshop-bar button:disabled{opacity:.55}#workshop-space{position:relative;min-width:760px;width:100%;height:calc(100vh - 94px);min-height:560px}#workshop-note{margin:.3rem 1rem;font-size:.85rem}button{cursor:pointer}#records{max-width:920px;margin:1rem auto;padding:1.2rem}#records textarea{box-sizing:border-box;width:100%;min-height:4.2rem;margin:.2rem 0 .75rem;padding:.4rem}#records label{display:block;font-weight:650}.record-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+#task-tabs,#task-modules{display:inline-flex;gap:.2rem}
+#workshop-bar[hidden],#task-tabs[hidden],#task-modules[hidden]{display:none}
+#workshop-bar :is([aria-selected=true],[aria-pressed=true]){background:#d9edff;border-color:#fff;box-shadow:inset 0 -2px #2879b3;font-weight:750}
+#workshop-simulator{display:flex;align-items:center;gap:.35rem .65rem;flex-wrap:wrap;padding:.42rem .65rem;background:#eaf4fb;border-block:1px solid #bdd6eb;color:#163957;font-size:.83rem}
+#workshop-simulator input[type=range]{width:clamp(62px,8vw,115px);accent-color:#18658c}
+#workshop-simulator input,#workshop-simulator button{padding:.18rem .32rem;color:#163957;background:white;border:1px solid #adc6da;border-radius:4px;font:inherit;white-space:nowrap}
+#workshop-simulator button[aria-pressed=true]{color:#064a37;background:#d1f4e0;border-color:#6fbf9b}
+#workshop-simulator select{margin:0}
+#workshop-simulator select{color:#163957;background:white;border:1px solid #adc6da;border-radius:4px;font:inherit}
+.entry-sim-control{display:inline-flex;align-items:center;gap:.28rem;white-space:nowrap}
+.entry-sim-control output{min-width:2.15em;font-variant-numeric:tabular-nums;font-weight:650}
+.entry-sim-results,[data-sim-output]{display:flex;align-items:center;gap:.25rem .36rem;flex-wrap:wrap}
+.entry-sim-results{flex:1 1 180px}
+[data-sim-status]:empty,#workshop-simulator [hidden]{display:none!important}
+[data-output-pin]{display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .4rem;border-radius:5px;background:#dce9f4;white-space:nowrap;font-weight:700}
+[data-output-state=on],[data-output-state=tone]{color:#064a37;background:#d1f4e0}
+[data-output-state=unsupported]{color:#773315;background:#f9e7d9}
+[data-output-state=on] i,[data-output-state=off] i{width:9px;height:9px;border:1px solid #6791a6;border-radius:50%;background:#9bafbc}
+[data-output-state=on] i{border-color:#168958;background:#25ba70}
+[data-output-state=pwm] i{width:19px;height:7px;border:1px solid #a5bed8;border-radius:3px;background:linear-gradient(to right,#18658c 0 var(--sim-fill),#fff var(--sim-fill) 100%)}
+[data-output-state=servo] i{position:relative;display:inline-block;width:16px;height:16px;border:1px solid #6495b8;border-radius:50%;background:white}
+[data-output-state=servo] i::after{position:absolute;top:2px;left:7px;width:2px;height:6px;content:"";background:#1766a4;transform:rotate(var(--sim-angle));transform-origin:bottom}
+.entry-lab-embedded{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.entry-lab-embedded #workshop-bar{flex:none;gap:.35rem .65rem;padding:.32rem .6rem;font-size:.84rem}
+.entry-lab-embedded #workshop-bar button,.entry-lab-embedded #workshop-bar select{padding:.2rem .4rem}
+.entry-lab-embedded #workshop-note{flex:none;margin:.12rem .6rem;font-size:.72rem}
+.entry-lab-embedded #workshop-space{flex:1 1 auto;width:100%;height:auto;min-width:0;min-height:0;overflow:hidden}
+.entry-lab-embedded #records{display:none}
+
+#workshop-object-dialog{width:min(1120px,calc(100% - 28px));height:min(760px,calc(100% - 28px));max-width:none;max-height:none;box-sizing:border-box;overflow:hidden;border:1px solid #cddce4;border-radius:6px;padding:0;color:#263c48;background:#e9f6fc;box-shadow:0 15px 60px #12386a40}
+#workshop-object-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#workshop-object-dialog::backdrop{background:#10273788}
+.entry-picker-header{display:flex;align-items:center;gap:14px;background:#fff;padding:10px 16px;border-bottom:1px solid #d6e3ea}
+.entry-picker-header h2{font-size:1.15rem;margin:0;flex:1}
+#workshop-object-dialog button,#workshop-object-dialog input,#workshop-object-dialog select,#workshop-object-dialog textarea{font:inherit}
+#workshop-object-dialog button{border:1px solid #c6dce8;background:#fff;color:inherit;border-radius:4px;padding:.44rem .65rem;cursor:pointer}
+#workshop-object-dialog button:disabled{opacity:.52;cursor:default}
+#workshop-object-dialog button[aria-selected=true],#workshop-object-dialog button[aria-pressed=true],#workshop-object-dialog [data-confirm]{background:#4f7dff;color:white;border-color:#4f7dff}
+#workshop-object-dialog [data-close]{font-size:1.45rem;line-height:1;padding:3px 8px;border:0;color:#4f7dff}
+#workshop-object-status{margin:0 16px;font-size:.86rem;min-height:1.2rem;color:#25475e}
+#workshop-object-dialog [data-picker-body]{min-height:0;display:flex;flex-direction:column;padding:14px;overflow:hidden;gap:12px}
+.entry-picker-top,.entry-picker-controls,.entry-picker-pager,.entry-picker-format{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.entry-picker-top{justify-content:space-between}
+.entry-picker-tabs{display:flex;gap:0;flex-wrap:wrap}
+#workshop-object-dialog .entry-picker-tabs button{border-radius:0}
+.entry-picker-search{width:min(240px,100%);border:1px solid #c6dce8;border-radius:20px;padding:7px 12px;background:white}
+.entry-picker-browser{display:grid;grid-template-columns:104px minmax(0,1fr) 142px;gap:12px;min-height:0;flex:1}
+.entry-picker-cats,.entry-picker-results,.entry-picker-selected,.entry-picker-form{overflow:auto;min-height:0}
+.entry-picker-cats{display:flex;flex-direction:column}
+#workshop-object-dialog .entry-picker-cats button{border-radius:0}
+.entry-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(99px,1fr));gap:8px;margin:8px 0}
+#workshop-object-dialog .entry-picker-card{padding:0;overflow:hidden;text-align:center;border:1px solid #bed9e8;border-radius:5px}
+.entry-picker-card img{background:#fff;display:block;width:100%;height:80px;object-fit:contain}
+.entry-picker-card span{display:block;padding:5px;background:#d5e8f2;color:#263c48;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#workshop-object-dialog .entry-picker-card[aria-pressed=true]{outline:2px solid #4f7dff;outline-offset:-2px}
+.entry-picker-selected{background:#c7e1f0;border-radius:6px;padding:9px;display:flex;flex-direction:column;gap:7px}
+#workshop-object-dialog .entry-picker-selected button{overflow-wrap:anywhere;font-size:.85rem}
+.entry-picker-form{background:#fff;border:1px solid #d9e7ee;border-radius:5px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.entry-picker-form input,.entry-picker-form textarea,.entry-picker-form select{max-width:100%}
+.entry-picker-form textarea{width:100%;max-width:100%;padding:8px;box-sizing:border-box}
+.entry-picker-form canvas{display:block;width:min(100%,480px);background:#fff;border:1px solid #b7cbd7;touch-action:none}
+.entry-picker-source,.entry-picker-message{font-size:.82rem;margin:4px 0}
+#workshop-object-dialog [hidden]{display:none!important}
+@media(max-width:650px){.entry-picker-browser{grid-template-columns:minmax(0,1fr) 91px;grid-template-rows:auto minmax(0,1fr);gap:7px}.entry-picker-cats{grid-column:1/-1;flex-direction:row;overflow:auto}.entry-picker-cats button{white-space:nowrap}.entry-picker-grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.entry-picker-card img{height:62px}}
+
+.workshop-feature-dialog{box-sizing:border-box;width:min(620px,calc(100vw - 30px));padding:22px;border:1px solid #c9d9d5;border-radius:16px;background:#fff;color:#162b31;box-shadow:0 18px 48px #102b3840}
+.workshop-feature-dialog::backdrop{background:#142f3c72}
+.workshop-feature-dialog h2{margin:0 0 12px;font-size:1.2rem}
+.workshop-feature-dialog p{line-height:1.5}
+.workshop-feature-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.workshop-feature-actions button{padding:7px 12px;border-radius:7px;border:1px solid #b8cecb;background:#eef6f3;color:#183d34;cursor:pointer}
+.workshop-feature-dialog [role=status]{color:#8a2326}
+.entryPopupWindow .workshop-stage-controls{position:fixed;top:clamp(6px,2vh,18px);left:clamp(6px,2vw,20px);z-index:1800;display:flex;align-items:center;gap:.4rem}
+.entryPopupWindow .workshop-stage-controls button{font:700 16px/1.2 system-ui,sans-serif;color:#fff;background:#164f8b;padding:.55rem .85rem;border:1px solid #fff;border-radius:8px;box-shadow:0 2px 8px #18284377;cursor:pointer;min-height:40px}
+.entryPopupWindow .workshop-stage-controls [data-stage-stop]{background:#9a2533}
+.entryPopupWindow .workshop-stage-controls [hidden]{display:none!important}
+</style>
+<script>window.PUBLIC_PATH_FOR_ENTRYJS='https://playentry.org/lib/entry-js/dist/';</script><script defer src="https://playentry.org/lib/lodash/lodash.min.js"></script>
+<script defer src="https://playentry.org/js/ws/lang/ko.js"></script>
+<script defer src="https://playentry.org/js/react18/react.production.min.js"></script>
+<script defer src="https://playentry.org/js/react18/react-dom.production.min.js"></script>
+<script defer src="https://playentry.org/lib/PreloadJS/lib/preloadjs-0.6.0.min.js"></script>
+<script defer src="https://playentry.org/lib/EaselJS/lib/easeljs-0.8.0.min.js"></script>
+<script defer src="https://playentry.org/lib/SoundJS/lib/soundjs-0.6.0.min.js"></script>
+<script defer src="https://playentry.org/lib/SoundJS/lib/flashaudioplugin-0.6.0.min.js"></script>
+<script defer src="https://playentry.org/lib/jquery/jquery.min.js"></script>
+<script defer src="https://playentry.org/lib/jquery-ui/jquery-ui.min.js"></script>
+<script defer src="https://playentry.org/lib/velocity/velocity.min.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/lib/codemirror.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/addon/hint/show-hint.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/addon/lint/lint.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/addon/selection/active-line.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/mode/javascript/javascript.js"></script>
+<script defer src="https://playentry.org/lib/codemirror/addon/hint/javascript-hint.js"></script>
+<script defer src="https://playentry.org/js/ws/jshint.js"></script>
+<script defer src="https://playentry.org/lib/fuzzy/lib/fuzzy.js"></script>
+<script defer src="https://playentry.org/js/ws/python.js"></script>
+<script defer src="https://playentry.org/lib/socket.io-client/socket.io.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/filbert.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/CanvasInput.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/ndgmr.Collision.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/handle.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/bignumber.min.js"></script>
+<script defer src="https://playentry.org/lib/components-webfontloader/webfontloader.js"></script>
+<script defer src="https://playentry.org/lib/entry-tool/dist/entry-tool.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/extern/util/static.js"></script>
+<script defer src="https://playentry.org/lib/entry-lms/dist/assets/app.js"></script>
+<script defer src="https://playentry.org/lib/entry-ml/dist/entry-ml.js"></script>
+<script defer src="https://playentry.org/lib/entry-paint/dist/static/js/entry-paint.js"></script>
+<script defer src="https://playentry.org/external/sound/sound-editor.js"></script>
+<script defer src="https://playentry.org/module/legacy-video/index.js"></script>
+<script defer src="https://playentry.org/lib/entry-js/dist/entry.min.js"></script>
+<script defer src="./entry-pin-photos.js?v=20261210-photos"></script>
+<script defer src="./entry-execution-art.js?v=20261210-led-servo"></script>
+<script defer src="./entry-simulator.js?v=20261211-reference-fidelity"></script><script defer src="./entry-import.js?v=20261210-image-extension"></script><script defer src="./record-groups.js?v=20261209-group-order"></script><script defer src="./entry-workshop-data.js?v=20261209-editor"></script>
+<script defer src="./entry-workshop-ai.js?v=20261209-editor"></script><script defer src="./entry-workshop-objects.js?v=20261210-local-dice"></script><script defer src="./entry-native.js?v=20261212-example-toolbar"></script></head><body><header id="workshop-bar" hidden><a href="./activities.html#practice">← 모둠 자료</a><strong>엔트리 블록 실습실</strong><span id="workshop-group"></span><div id="task-tabs" hidden role="tablist" aria-label="실습 과제"><button type="button" id="bridge-task" role="tab" data-mode="bridge" aria-controls="workshop-space" aria-selected="true">응용 과제</button><button type="button" id="application-task" role="tab" data-mode="application" aria-controls="workshop-space" aria-selected="false" tabindex="-1">연결·조합 과제</button></div><button id="orange" type="button" disabled>오렌지보드 블록 보기</button><button id="ent-open" type="button" disabled>작품 불러오기</button><input id="ent-file" type="file" accept=".ent" aria-label="엔트리 작품 파일 선택" hidden><button id="ent" type="button" disabled>엔트리 작품(.ent) 저장</button></header><p id="workshop-note" role="status">공식 엔트리 블록 편집기를 불러오는 중이에요.</p><section id="workshop-simulator" aria-label="가상 오렌지보드"></section><div id="workshop-space" role="tabpanel"></div><section id="records"><h2>검토하고 수정한 기록</h2><p>첫 코드와 수정 이유를 남기세요. 기록을 복사해서 사용하는 AI나 모둠 슬라이드에 붙여 넣습니다. 자동으로 전송하지 않아요.</p><div class="record-actions"><button type="button" id="snapshot">현재 블록을 첫 조합으로 기록</button><button type="button" id="ai-copy">AI 검토 요청문 복사</button><button type="button" id="record-copy">기록 복사</button></div><label>처음 조합<textarea data-record="before"></textarea></label><label>AI 피드백<textarea data-record="ai"></textarea></label><label>바꾼 블록과 이유<textarea data-record="changes"></textarea></label><label>학생이 하기 쉬운 실수와 피드백<textarea data-record="mistakes"></textarea></label><label>실행을 확인한 조건과 결과<textarea data-record="outcome" placeholder="가상 입력값과 실행 결과를 적어 주세요"></textarea></label><textarea id="copy-fallback" aria-label="복사용 텍스트" readonly hidden></textarea><p role="status" id="record-info"></p></section></body></html>
